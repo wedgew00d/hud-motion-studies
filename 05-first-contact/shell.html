@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIRST CONTACT　／　HUD Motion Studies 05</title>
+<style>
+/*FONTS*/
+:root{--u:#aedcff;--white:#ecf4fe;--low:#95a7bc;--thin:#253445;--m:'DM Mono',monospace;--b:Barlow,sans-serif;--height:129px;color-scheme:dark}
+*{box-sizing:border-box}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid #ffca80;outline-offset:-2px}button:hover,button[aria-pressed=true]{color:var(--u)}[hidden]{display:none!important}
+body{margin:0;background:#03060b;color:var(--white);min-height:100vh;min-height:100dvh;font:14px/1.5 system-ui,"Yu Gothic",sans-serif;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{width:min(100%,calc((100dvh - var(--height)) * 16/9));position:relative;--tint:#92dffd}
+main.clean{--height:0px!important}
+#frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#030b16;display:block;cursor:pointer;touch-action:manipulation}
+canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+#wait{position:absolute;inset:0;background:radial-gradient(ellipse,#101d34,#040813 75%);display:grid;place-content:center;gap:14px;justify-items:center;text-align:center}#wait strong{font:700 clamp(24px,5vw,80px)/1 var(--b);letter-spacing:.06em}#wait span{color:var(--u);font:13px var(--m);letter-spacing:.16em}
+#bar{background:#090f19;border-bottom:1px solid var(--thin);position:relative}
+#rangeWrap{width:100%;height:22px;position:absolute;top:-10px;left:0;z-index:2}
+#rangeWrap:before{content:'';position:absolute;inset:9px 0;background:linear-gradient(90deg,var(--tint) var(--p),#425268 var(--p))}
+#progress{position:absolute;inset:0;background:transparent;margin:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;cursor:ew-resize;touch-action:none}
+#progress::-webkit-slider-thumb{appearance:none;width:9px;height:13px;background:var(--tint);box-shadow:0 0 14px var(--tint)}
+#progress::-moz-range-thumb{width:9px;height:13px;background:var(--tint);border:0}
+#strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(112px,.68fr);padding:9px 2.1% 0;gap:12px}
+#strip button,#controls button,#now{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px}
+#strip button{height:55px;border-bottom:1px solid var(--thin);justify-content:flex-start;color:var(--low);position:relative;white-space:nowrap}
+#strip b{color:var(--col);font:13px var(--m)}#strip i{font:700 clamp(18px,1.6vw,24px) var(--b);letter-spacing:.05em;font-style:normal}
+#strip button[aria-pressed=true],#strip button:hover{color:var(--white);border-color:var(--col)}
+#strip button[aria-pressed=true]::before{content:'';position:absolute;bottom:0;left:0;background:var(--col);width:32px;height:3px}
+#strip span{font-size:12px;margin-left:2px}#strip #quad{justify-content:center;--col:#f1f1ff;font-size:13px}
+#strip #quad[aria-pressed=true]{color:var(--tint);background:#172536}
+#controls{padding:7px 1.7%;display:flex;align-items:center;gap:9px;min-height:62px}
+#controls button{padding:0 9px;font-size:13px;min-width:40px;white-space:nowrap}
+#controls #play{height:39px;min-height:39px;aspect-ratio:1.2;background:var(--tint);color:#071320;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#play svg{fill:currentColor}#now,#controls #speed{font:14px var(--m)}#now small{color:var(--low);font-size:12px}#controls #speed{color:var(--tint)}.space{flex:1}
+#controls #begin{color:var(--tint);border:1px solid #405266;min-height:35px;padding:0 17px}#begin:hover{background:#1c293b}
+#pop{position:absolute;z-index:8;right:1.7%;bottom:70px;width:min(96%,356px);padding:19px 22px 22px;background:#050e1df7;border:1px solid #4e6075;max-height:calc(100% - 74px);overflow:auto;box-shadow:0 12px 70px #0009}
+#pop header,#switch button{display:flex;align-items:center;justify-content:space-between}
+#pop header{font:700 23px var(--b);letter-spacing:.09em;color:var(--tint);padding-bottom:9px}
+#pop header button{min-width:35px;font:27px var(--m)}
+#switch button{border-top:1px solid var(--thin);min-height:40px;width:100%}
+#switch button::after{content:"OFF";font:13px var(--m);color:var(--low)}
+#switch button[aria-pressed=true]::after{content:"ON";color:var(--tint)}
+kbd{font:14px var(--m);margin-right:15px;color:var(--low)}
+#restore{border:1px solid var(--thin);width:100%;padding:10px}
+#pop p{color:var(--low);font-size:13px;line-height:1.75}
+#notice{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:14px;pointer-events:none;padding:7px 15px;color:#f5fafc;background:#081525eb;border:1px solid #516a86;white-space:nowrap}
+#mobile,#dialogue{display:none}
+@media(max-width:1080px){#controls{gap:4px}#controls button{padding:0 6px}#strip button{gap:6px}#strip span{display:none}}
+@media(max-width:880px),(max-height:600px){#controls button span,#now small{display:none}#strip #quad{font-size:12px}#strip{gap:7px}#controls #begin{padding:0 10px}}
+@media(orientation:landscape) and (max-height:570px){:root{--height:82px}#controls{padding:1px 1%;min-height:41px;gap:2px}#controls #play,#controls button{min-width:31px;min-height:32px;height:32px;padding:0 3px}#strip{padding:6px 1% 0;grid-template-columns:repeat(4,minmax(0,1fr)) 84px}#strip button{height:33px;min-height:33px}#strip i{font-size:15px}#strip b{font-size:10px}#now,#controls #speed{font-size:12px}#pop{bottom:7px;max-height:95%}}
+@media(orientation:portrait){
+ body{background:radial-gradient(ellipse at 40% 38%,#101c2e,#03060b 72%)}main{width:100%}
+ #dialogue{display:block;color:#f2f5fa;min-height:121px;font:15px/1.86 system-ui;white-space:pre-line;padding:16px 5% 19px;background:linear-gradient(110deg,#152236,#080e16);border-bottom:1px solid #2b4053}
+ #dialogue:before{content:'SERA VALEN   /   A07';display:block;color:#ffc988;font:12px var(--m);letter-spacing:.1em;margin-bottom:7px}
+ #mobile{display:flex;align-items:center;justify-content:space-between;padding:0 4.7% 15px;font:12px var(--m);letter-spacing:.08em;color:var(--low)}
+ #mobile b{font:700 21px var(--b);color:var(--white)}#bar{background:linear-gradient(#091423,#050a12)}
+ #strip{grid-template-columns:1fr 1fr;gap:4px 14px;padding:12px 4.5% 0}
+ #strip button{height:51px}#strip button i{font-size:20px}#strip span{display:inline;font-size:11px;color:var(--low)}#strip #quad{grid-column:span 2;font-size:14px}
+ #controls{padding:9px 3% 16px;gap:1px;flex-wrap:wrap;justify-content:space-between}
+ #controls #begin{order:20;width:100%;min-height:45px;margin:8px 1% 0;font-size:15px}
+ #controls button{min-width:33px;padding:0 5px}#controls #play{min-height:37px;height:37px}
+ #now,#controls #speed{font-size:12px}#now small,#controls button span,.space,#hide{display:none!important}
+ #pop{bottom:4%;max-height:90%;width:94%;right:3%}
+ #notice{font-size:12px}
+}
+@media(max-width:365px){#strip span{display:none}#controls button{min-width:31px;padding:0 3px}}
+</style></head>
+<body><main>
+<div id="mobile"><b>FIRST CONTACT</b><span>HUD STUDIES　/　05</span></div>
+<div id="frame" tabindex="0" role="button" aria-label="タイトルを進める"><canvas id="view" width="1600" height="900"></canvas><div id="wait"><strong>FIRST CONTACT</strong><span id="loading">ASTER　 /　 05</span></div><div id="notice" hidden></div></div>
+<div id="dialogue" aria-live="polite" hidden></div>
+<section id="bar" aria-label="演出と再生">
+<div id="rangeWrap"><input id="progress" aria-label="再生位置" type="range" min="0" max="9" step=".001" value="0"></div>
+<div id="strip"><button id="quad" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>4案比較</button></div>
+<div id="controls"><button id="play" aria-label="一時停止"></button><button id="reset" title="最初から（R）" aria-label="最初から"></button>
+<div id="now"><output id="time">0.00</output><small>/ 09.00</small></div><button id="speed" title="再生速度">1×</button>
+<div class="space"></div><button id="begin">スタート</button><div class="space"></div>
+<button id="all" aria-pressed="false" aria-label="4案を連続再生" title="連続再生（P）"></button>
+<button id="sound" aria-pressed="false" aria-label="音の切り替え" title="音の切り替え（M）"></button>
+<button id="config" title="演出設定（C）" aria-label="演出設定" aria-expanded="false"></button>
+<button id="hide" title="操作欄を隠す（U）" aria-label="操作欄を隠す"></button>
+<button id="full" title="全画面（F）" aria-label="全画面"></button></div>
+</section>
+<aside id="pop" hidden><header>FIRST CONTACT　/　05<button id="close" aria-label="閉じる">×</button></header>
+<div id="switch"></div><p>1〜4 で演出を選択。Q で同時比較。比較中は画面をタップすると、その時刻のまま選んだ案に戻ります。</p><p>Space で停止。左右キーで1コマ移動、Shift を併用すると1秒ずつ移動します。U で操作欄を隠し、画面タップで戻せます。</p><button id="restore">表示設定を戻す</button></aside>
+</main>
+<script>/*JS*/</script></body></html>
