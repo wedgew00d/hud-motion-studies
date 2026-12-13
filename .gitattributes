@@ -9,3 +9,4 @@
 *.png binary
 *.bin binary
 02-meridian/runtime/*.js linguist-generated=true
+03-private-line/index.html linguist-generated=true

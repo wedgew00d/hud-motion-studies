@@ -15,21 +15,24 @@ header{border-top:1px solid #305269;padding-top:14px}
 header span:first-child{color:#c2ebef}
 header span:first-child:before{display:inline-block;content:'';width:35px;height:12px;margin-right:12px;background:repeating-linear-gradient(90deg,#61e8d8 0 7px,transparent 7px 12px);transform:skew(-25deg)}
 h1,h2{font:700 clamp(53px,8vw,116px)/1 Barlow,sans-serif;margin:5vh 0}
-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,35px)}
 article{--accent:#6ce9d6;border-top:2px solid var(--accent)}
 article+article{--accent:#81d7ff}
+article:nth-child(3){--accent:#ffa7b9}
 .meta{padding:12px 0;color:var(--accent)}
 a{color:inherit;text-underline-offset:5px}
 a.show{display:block;text-decoration:none}
 a:focus-visible{outline:2px solid #ffb173;outline-offset:5px}
 img{width:100%;height:auto;display:block}
-h2{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;font-size:clamp(36px,4.4vw,70px)}
+h2{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;font-size:clamp(36px,4.1vw,66px)}
 h2:after{content:'▶';font:24px sans-serif;color:var(--accent)}
 a:hover{color:var(--accent,#fff)}
 p{color:#aac2cc;margin:0 0 15px}
 article>a:last-child{font:14px DM,monospace}
 footer{margin-top:6vh;border-top:1px solid #284557;padding-top:20px}
-@media(max-width:750px){section{grid-template-columns:1fr}header,footer,.meta{font-size:11px}h1{font-size:12vw}}
+@media(min-width:901px){article{display:flex;flex-direction:column}article>a:last-child{margin-top:auto}}
+@media(max-width:1100px){.meta{font-size:11px;gap:5px}}
+@media(max-width:900px){section{grid-template-columns:1fr}header,footer,.meta{font-size:11px}h1{font-size:12vw}}
 </style>
 <main>
 <header><span>WEDGEW00D</span><span>WEBGL 2　 /　 CANVAS 2D</span></header>
@@ -47,7 +50,13 @@ footer{margin-top:6vh;border-top:1px solid #284557;padding-top:20px}
 <p>AT-12の外装を展開し、再結合から起動までを追う。</p>
 <a href="02-meridian/Meridian-FrameSync-v010.mp4">MP4 で見る ↗</a>
 </article>
+<article>
+<div class="meta"><span>03　/　ORBITAL RELAY</span><span>42 s　·　v0.1.0</span></div>
+<a class="show" href="03-private-line/index.html"><img src="docs/private-line.jpg" width="1920" height="1080" alt="通信相手を礼華、澪、セラの3人から選ぶ画面"><h2>PRIVATE LINE</h2></a>
+<p>夜明け前の軌道ステーション。三人のうち一人に電話をかけ、二人だけの約束を交わす。</p>
+<a href="03-private-line/Private-Line-v010.mp4">MP4 で見る ↗</a>
+</article>
 </section>
-<footer><span>SPACE　再生・停止　 /　 M　音声　 /　 C　比較</span><a href="01-pelagic/examples/transfer.html">引き出し線の移植例を見る →</a></footer>
+<footer><span>M　音声　 /　 C　演出設定　 /　 G　発光</span><a href="01-pelagic/examples/transfer.html">引き出し線の移植例を見る →</a></footer>
 </main>
 </html>
