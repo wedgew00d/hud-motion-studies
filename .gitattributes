@@ -10,3 +10,5 @@
 *.bin binary
 02-meridian/runtime/*.js linguist-generated=true
 03-private-line/index.html linguist-generated=true
+04-strategic-theater/index.html linguist-generated=true
+04-strategic-theater/runtime/*.js linguist-generated=true

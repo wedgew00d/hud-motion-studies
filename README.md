@@ -1,21 +1,28 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。3作品とも、映像を止めて描画の違いを比較できます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。4作品とも、映像を止めて描画の違いを比較できます。
 
-リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
+リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
-| 01　PELAGIC ／ ECHO 07 | 02　MERIDIAN ／ FRAME SYNC | 03　PRIVATE LINE ／ ORBITAL RELAY |
-| --- | --- | --- |
-| [![海底の信号とクジラの形状を照合する](docs/pelagic.jpg)](01-pelagic/) | [![AT-12の外装を12群に分けて展開する](docs/meridian.jpg)](02-meridian/) | [![礼華、澪、セラの通信相手選択画面](docs/private-line.jpg)](03-private-line/) |
-| **v0.1.0**　海底図から水中映像へ切り替わる間も、同じ音源を追い続ける。 | **v0.1.0**　AT-12 の形状を走査し、外装を分離して再結合する。 | **v0.1.0**　夜明け前の軌道ステーションで一人に電話をかける。約束を交わすと次の通話が変わる。 |
-| [作品と操作方法](01-pelagic/) ・ [映像](01-pelagic/Pelagic-v010.mp4) ・ [制作メモ](docs/01-pelagic.md) | [作品と操作方法](02-meridian/) ・ [映像](02-meridian/Meridian-FrameSync-v010.mp4) ・ [制作メモ](docs/02-meridian.md) | [作品と操作方法](03-private-line/) ・ [映像](03-private-line/Private-Line-v010.mp4) ・ [制作メモ](03-private-line/NOTES.md) |
+| 01　PELAGIC ／ ECHO 07 | 02　MERIDIAN ／ FRAME SYNC |
+| --- | --- |
+| [![海底の信号とクジラの形状を照合する](docs/pelagic.jpg)](01-pelagic/) | [![AT-12の外装を12群に分けて展開する](docs/meridian.jpg)](02-meridian/) |
+| **v0.1.0**　海底図から水中映像へ切り替わる間も、同じ音源を追い続ける。 | **v0.1.0**　AT-12 の形状を走査し、外装を分離して再結合する。 |
+| [作品と操作方法](01-pelagic/) ・ [映像](01-pelagic/Pelagic-v010.mp4) ・ [制作メモ](docs/01-pelagic.md) | [作品と操作方法](02-meridian/) ・ [映像](02-meridian/Meridian-FrameSync-v010.mp4) ・ [制作メモ](docs/02-meridian.md) |
+
+| 03　PRIVATE LINE ／ ORBITAL RELAY | 04　STRATEGIC THEATER ／ BLUE HOUR |
+| --- | --- |
+| [![礼華、澪、セラの通信相手選択画面](docs/private-line.jpg)](03-private-line/) | [![アステル海峡と通信ウィンドウ](docs/strategic-theater.jpg)](04-strategic-theater/) |
+| **v0.1.0**　夜明け前の軌道ステーションで一人に電話をかける。約束を交わすと次の通話が変わる。 | **v0.1.0**　全球から港へ降下し、西埠頭の船灯と東の非常回線のどちらを追うか選ぶ。 |
+| [作品と操作方法](03-private-line/) ・ [映像](03-private-line/Private-Line-v010.mp4) ・ [制作メモ](03-private-line/NOTES.md) | [作品と操作方法](04-strategic-theater/) ・ [映像](04-strategic-theater/Strategic-Theater-v010.mp4) ・ [制作メモ](04-strategic-theater/NOTES.md) |
 
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
 - **MERIDIAN**　3 キー、または「比較 → 分解図を操作」を選択。映像上を左右にドラッグすると回転し、上下で外装が開閉します。W でワイヤー表示を切り替えられます。
 - **PRIVATE LINE**　澪に発信し、「今朝の引き継ぎを聞かせて」から「ここからは、二人で話そう」へ。P で[立ち絵](docs/private-line-cast.jpg)の比較、選択画面の R で42秒の自動上映を開始します。
-- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、R で先頭に戻り、左右キーで1コマ移動します。01・02 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
+- **STRATEGIC THEATER**　2 キーで海峡に寄り、W で磁気嵐を比較。3 キーで港を見下ろし、ドラッグで旋回します。24 秒で選択待ちになります。A と B の両方を「分岐に戻る」で試せます。
+- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、R で先頭に戻り、左右キーで1コマ移動します。01・02・04 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 
 ## ほかのゲームで使う
 
@@ -25,7 +32,7 @@
 
 ## ビルドと検証
 
-PELAGIC と MERIDIAN は WebGL 2、PRIVATE LINE は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。収録済み HTML の再生にビルド作業やサーバーは不要です。
+PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。収録済み HTML の再生にビルド作業やサーバーは不要です。
 
 ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。
 
@@ -33,7 +40,8 @@ PELAGIC と MERIDIAN は WebGL 2、PRIVATE LINE は Canvas 2D を使います。
 python3 01-pelagic/build.py
 python3 02-meridian/build.py
 python3 03-private-line/build.py
-node --test 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
+python3 04-strategic-theater/build.py --linked
+node --test 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
 PRIVATE LINE を単体で持ち出す場合は、次のコマンドですべての画像を埋め込んだ HTML を生成します。
@@ -50,3 +58,5 @@ python3 02-meridian/tools/export_glb.py Meridian-AT12-v030.glb
 ```
 
 PELAGIC と MERIDIAN の MP4 は、映像のみを再圧縮した24 fps のプレビュー版です。各作品の `sound.cjs` は Node.js と FFmpeg で音源を再生成します。PRIVATE LINE の MP4 も映像のみを再圧縮し、1920×1080、30 fps と元の音声を維持しています。[映像と音の再収録手順](03-private-line/NOTES.md)を同梱しています。フォントと各ライセンスは [shared/fonts](shared/fonts/) にあります。
+
+STRATEGIC THEATER の単体版は `python3 04-strategic-theater/build.py` で生成します。MP4 は A ルートの映像を配信用に再圧縮し、音声は維持しています。[両分岐の収録と地形生成](04-strategic-theater/NOTES.md) と [ビルド・テストの手順](04-strategic-theater/README.md) も参照してください。
