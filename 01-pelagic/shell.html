@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02070d">
+<title>PELAGIC · ECHO 07 — HUD Motion Studies 01</title>
+<style>
+/* FONTS */
+*{box-sizing:border-box}
+:root{--lit:#78e7db;--dim:#91adb7;--edge:#20323c;--bg:#070e16;--bright:#eefcfb;color-scheme:dark}
+body{margin:0;background:#01050a;color:var(--bright);font:14px Inter,"Yu Gothic",Meiryo,sans-serif;overscroll-behavior:none}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--lit)}
+button{background:none;border:0;padding:0 12px;height:40px;white-space:nowrap;color:var(--dim);border-radius:3px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,button:focus-visible{background:#192731;color:white}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lit);outline-offset:-2px}
+button[aria-pressed=true],button[aria-expanded=true],button[aria-current=true]{color:var(--lit)}
+button[aria-pressed=true] .off,button[aria-pressed=false] .on,[hidden]{display:none!important}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
+#stage{width:100%;max-height:100%;position:relative;aspect-ratio:16/9;flex:none;touch-action:manipulation;cursor:pointer;user-select:none}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#error,#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#020911;letter-spacing:.13em;color:#d7edee;text-align:center;padding:20px}
+#loading{font:16px "DM Mono",monospace;letter-spacing:.25em;color:var(--lit)}
+#dock{width:100%;background:var(--bg);border-top:1px solid var(--edge);padding:0 max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));position:relative;flex:none;max-width:2048px}
+#range{display:flex;position:relative;height:25px;align-items:center;margin:0 13px;--p:0%}
+#range::before,#range::after{content:"";position:absolute;height:3px;inset:11px 0 auto;background:#263d49}
+#range::after{background:var(--lit);right:calc(100% - var(--p))}
+#range b{position:absolute;top:8px;bottom:8px;background:var(--dim);width:1px;z-index:2}
+#scrub{-webkit-appearance:none;appearance:none;width:calc(100% + 12px);background:none;position:absolute;z-index:3;margin:0 -6px;height:100%;touch-action:none}
+#scrub::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#dffffd;box-shadow:0 0 8px #40ddc47a}
+#scrub::-moz-range-thumb{border:0;background:#dffffd;border-radius:50%;width:12px;height:12px}
+.row,.group{display:flex;align-items:center;justify-content:space-between;gap:4px}
+nav{display:flex;gap:10px;justify-content:center}
+nav button{font-size:13px;letter-spacing:.08em}
+nav i{font:14px "DM Mono",monospace;font-style:normal;color:#78959f}
+[aria-current=true] i{color:#ffac55}
+time{font:14px "DM Mono",monospace;min-width:115px;color:#9eb4bc;margin-left:9px}
+time span{color:white}
+#play{color:var(--lit)}
+#panel{position:absolute;bottom:calc(100% + 7px);right:20px;z-index:4;background:#051019f5;border:1px solid #354c56;box-shadow:0 8px 40px #000a;width:314px;padding:10px 16px;max-height:72dvh;overflow:auto}
+#panel>div{display:flex;justify-content:space-between;align-items:center;min-height:43px}
+#panel label{border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;min-height:42px;font-weight:500;color:#e0eeef;cursor:pointer}
+#panel small{color:#a5c1c7;font-size:12px;line-height:1.65}
+#panel input{width:18px;height:18px}
+#panel strong{letter-spacing:.12em}
+#panel button{padding:0 6px;font-size:12px}
+#speed{font:14px "DM Mono",monospace;min-width:57px}
+#simple{background:#1a2c36;color:#a9ffef}
+#reveal{position:fixed;bottom:12px;right:12px;background:#081523aa}
+@media(max-width:930px){
+  button{padding:0 8px;gap:5px}nav{gap:0}nav button{font-size:12px;padding:0 7px}
+  time{font-size:12px;min-width:auto;margin-left:4px}.max{display:none}
+}
+@media(max-width:730px){
+ #dock{padding-left:6px;padding-right:6px}.row{flex-wrap:wrap;gap:1px}
+ nav{order:3;flex-basis:100%;gap:1.8vw}
+ #speed{min-width:auto}nav button{min-height:36px}
+ .group{gap:0}button{padding:0 7px}#panel{right:8px;max-width:95vw}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #dock{padding-bottom:1px}nav{order:initial;flex-basis:auto;gap:0}nav button{font-size:11px;letter-spacing:0}
+ .max,nav i{display:none}button{height:34px;padding:0 6px}
+ #panel label{min-height:34px}#panel>div{min-height:35px}
+}
+@media(max-width:555px) and (orientation:landscape){nav{display:none}}
+@media(max-width:370px){#speed{display:none}button{padding:0 6px}}
+@media(orientation:portrait){#panel{bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);position:fixed;max-height:90dvh}}
+#reading{display:none}
+@media(orientation:portrait) and (min-height:560px) and (max-width:800px){
+ #reading{display:flex;align-items:flex-start;flex-direction:column;gap:8px;padding:21px 13px 14px;font-size:19px;letter-spacing:.06em}
+ #reading small{font:13px "DM Mono",monospace;color:var(--lit);letter-spacing:1.4px}
+ #reading span{font-size:13px;letter-spacing:.05em;color:#97afbf}
+}
+</style>
+</head>
+<body>
+<main>
+ <section id="stage" aria-label="PELAGIC 海中探査ブリーフィング。タップで操作パネルを表示または非表示">
+  <canvas id="sea"></canvas><canvas id="overlay"></canvas>
+  <div id="loading">PELAGIC　/　07</div><div id="error" hidden></div>
+ </section>
+ <footer id="dock">
+  <div id="reading"><small id="subject"></small><strong id="caption"></strong><span id="details"></span></div>
+  <div id="range"><b style="left:30%"></b><b style="left:62%"></b><input id="scrub" type="range" min="0" max="20" step="0.001" value="0" aria-label="再生位置"></div>
+  <div class="row">
+   <div class="group">
+    <button id="play" aria-label="再生と一時停止" aria-pressed="false" title="再生・停止（Space）"><svg viewBox="0 0 24 24"><path class="off" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="on" d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+    <button id="restart" aria-label="最初から再生" title="最初から（R）"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 4v7h7"/></svg></button>
+    <button id="sound" aria-label="音声切り替え" aria-pressed="false" title="音声（M）"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg></button>
+    <time><span id="clock">00.00</span><span class="max" style="color:#738f9d"> / 20 s</span></time>
+   </div>
+   <nav aria-label="各シーンに移動">
+    <button data-ch="0"><i>01</i>海底走査</button>
+    <button data-ch="1"><i>02</i>個体照合</button>
+    <button data-ch="2"><i>03</i>水中観察</button>
+   </nav>
+   <div class="group">
+    <button id="speed" aria-label="再生速度を変更" title="再生速度">1×</button>
+    <button id="compare" aria-expanded="false" aria-controls="panel" title="レイヤー比較（C）"><svg viewBox="0 0 24 24"><path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h10m4 0h4"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>比較</button>
+    <button id="focus" title="操作を隠す（画面タップ）" aria-label="操作を隠す"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M8 11l4 4 4-4"/></svg></button>
+    <button id="full" aria-label="全画面" title="全画面（F）"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></button>
+   </div>
+  </div>
+  <section id="panel" hidden>
+    <div><strong>表示を比較</strong><button id="reset">初期値に戻す</button><button id="close" aria-label="閉じる">✕</button></div>
+    <label>段階的に表示する <input type="checkbox" checked id="staged"></label>
+    <label>対象マーカーと引き出し線 <input type="checkbox" checked id="labels"></label>
+    <label>等高線・ワイヤー <input type="checkbox" checked id="lines"></label>
+    <label>発光のにじみ <input type="checkbox" checked id="glow"></label>
+    <label>HUD を表示 <input type="checkbox" checked id="hud"></label>
+    <label>HUD だけを表示 <input type="checkbox" id="isolate"></label>
+    <div><small>停止中は ← → でコマ送り<br>1・2・3 で各場面の見せ場へ</small><button id="simple">閉じる</button></div>
+  </section>
+ </footer>
+</main>
+<audio id="track" preload="auto" loop src="data:audio/mpeg;base64,@@AUDIO@@"></audio>
+<script>
+/* SCRIPTS */
+</script>
+</body>
+</html>

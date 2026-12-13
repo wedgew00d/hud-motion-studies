@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.ttf binary
+*.mp4 binary
+*.mp3 binary
+*.glb binary
+*.jpg binary
+01-pelagic/index.html linguist-generated=true
+02-meridian/index.html linguist-generated=true
+*.png binary
+*.bin binary
+02-meridian/runtime/*.js linguist-generated=true

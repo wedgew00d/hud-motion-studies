@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>移植サンプル ／ 終電の乗り継ぎ</title>
+<style>
+@font-face{font-family:Inter;font-weight:bold;src:url(../../shared/fonts/inter.ttf)}
+@font-face{font-family:'DM Mono';src:url(../../shared/fonts/dm-mono.ttf)}
+body{margin:0;background:#0d1018;color:#f0efec;min-height:100dvh;display:grid;place-content:center;font-family:Inter,sans-serif}
+main{width:min(960px,94vw)}
+canvas{width:100%;aspect-ratio:2;display:block;touch-action:manipulation}
+header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:1.2rem .5rem}
+footer{font-size:13px;color:#a6a9b8}
+header{font:16px 'DM Mono',monospace;letter-spacing:2px}small{color:#ffb788}
+button{color:#f5d0b6;border:1px solid #664b40;background:#211b1c;padding:9px 16px;cursor:pointer}
+</style>
+<main>
+<header>LAST CONNECTION <small>23.57 / LOOP</small></header>
+<canvas width="1600" height="800" aria-label="環状線と空港線の乗り換え案内"></canvas>
+<footer><span>点を選ぶと、同じ引き出し線が次の駅へ移ります。</span><button>次の駅へ</button></footer>
+</main>
+<script src="../../shared/motion.js"></script>
+<script src="../../shared/contact.js"></script>
+<script>
+// Only these two scripts are shared with PELAGIC. No WebGL or player is needed.
+const el=document.querySelector('canvas'),c=el.getContext('2d');
+const stops=[[235,456,'West Pier','R 01   /   港西'],[485,456,'Signal Hill','R 02   /   灯台前'],
+  [760,322,'Central','R 03   /   中央駅'],[1075,322,'Terminal 1','R 04   /   空港第1'],[1365,555,'Terminal 2','R 05   /   空港第2']];
+let active=2,start=performance.now(),from=stops[2].slice(0,2),point=from;
+function choose(i){from=point;active=i;start=performance.now()}
+function draw(time){
+ const t=(time-start)*.001;
+ c.fillStyle='#151825';c.fillRect(0,0,1600,800);
+ for(let i=0;i<40;i++)for(let j=0;j<20;j++){c.fillStyle='#353945';c.fillRect(i*40,j*40,3,3)}
+ function path(points,col,width){
+   c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
+   c.lineJoin='round';c.strokeStyle=col;c.lineWidth=width;c.stroke();
+ }
+ path([[305,0],[305,110],[760,565],[760,800]],'#3a3c55',18);
+ path([[0,640],[442,640],[760,322],[760,0]],'#656aac',19);
+ path([[0,456],[528,456],[662,322],[1132,322],[1365,555],[1600,555]],'#fb9965',18);
+ for(let i=0;i<stops.length;i++){
+   let [x,y]=stops[i];c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.fillStyle='#171928';c.fill();c.strokeStyle='#f5ebde';c.lineWidth=7;c.stroke();
+   c.font='27px "DM Mono",monospace';c.fillStyle='#ecdbd2';c.textAlign='center';c.fillText('R0'+(i+1),x,y+67);
+ }
+ const [x,y,title,status]=stops[active];
+ point=Motion.tween(from,[x,y],Motion.smooth(t,0,.38));
+ c.beginPath();c.arc(...point,35+3*Math.sin(time*.005),0,Math.PI*2);c.strokeStyle='#fbd8bb';c.lineWidth=3;c.stroke();
+ contact2D(c,{point,offset:[77,-116],progress:Motion.out(t,.21,.83),radius:38,
+    title,status,width:234,scale:1.58,color:'#ffa874',bounds:[30,36,1560,755]});
+ requestAnimationFrame(draw);
+}
+el.onclick=e=>{
+ const r=el.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*800/r.height;
+ const dist=stops.map(([i,j])=>Math.hypot(x-i,y-j));choose(dist.indexOf(Math.min(...dist)));
+};
+document.querySelector('button').onclick=()=>choose((active+1)%stops.length);
+requestAnimationFrame(draw);
+</script>
+</html>
