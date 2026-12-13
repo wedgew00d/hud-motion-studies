@@ -1,0 +1,5 @@
+02-meridian/assets/pack.js
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
