@@ -48,3 +48,7 @@ Thumbs.db
 08-afterimage/event-reel/
 08-afterimage/*.pcm
 08-afterimage/node_modules/
+
+09-retrace/reel/
+09-retrace/node_modules/
+09-retrace/web/

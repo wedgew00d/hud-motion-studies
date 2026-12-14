@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。8作品とも、映像を止めて描画の違いを比較できます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。9作品を収録。映像演出の比較から、操作できる回想モードまで試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -48,6 +48,14 @@
 
 [作品と操作方法](08-afterimage/) ・ [切り替えの映像](08-afterimage/Afterimage-v020.mp4) ・ [制作メモ](08-afterimage/NOTES.md)
 
+### 09　RETRACE ／ ASTER MEMORY THEATER
+
+[![澪の「雨音の標本」と回想一覧の2ページ目](docs/retrace.jpg)](09-retrace/)
+
+**v0.3.0**　礼華、澪、セラとの36話・72通りの結末を収録。絞り込みやページ送りをしても、選んだ回想を起点に個別と一覧を行き来できます。
+
+[作品と操作方法](09-retrace/) ・ [単体版 HTML](09-retrace/Retrace-v030.html) ・ [映像](09-retrace/Retrace-v030.mp4) ・ [制作メモ](09-retrace/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -58,7 +66,8 @@
 - **ORBITAL SYSTEM**　M → P で3人を訪ねる自動上映。7.66 秒から格納庫が広がります。D で俯瞰図を重ね、Z でパネルの奥行き、R で床の反射を比較できます。
 - **INTEGRATION**　M → P で63.5秒の自動上映。60.5秒付近で止めて、1〜3 で相手、Q で最初の返事を切り替えると、帰還後の台詞を比較できます。
 - **AFTERIMAGE**　I で一覧に切り替え、ホイールか横スワイプでページを送ります。サムネイルを選ぶと、その絵が中央に戻ります。P で3つのイベントを36秒で上映します。
-- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜08 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
+- **RETRACE**　I で一覧を開き、ページ番号や Page Up・Page Down で移動。Enter で個別、Space で直接再生。再生中に R で返答を選び直せます。
+- **01〜08 の共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜08 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 
 ## ほかのゲームで使う
 
@@ -68,7 +77,7 @@
 
 ## ビルドと検証
 
-PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。INTEGRATION は Canvas 2D と WebGL 2 を併用し、3D が使えない環境では簡易地図に切り替わります。ローカルでは 01〜06 の index.html と 07 の lite.html をビルドなしで開けます。07 の通常版は HTTP(S) で配信してください。08 は index.html を直接開けます。
+PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。INTEGRATION は Canvas 2D と WebGL 2 を併用し、3D が使えない環境では簡易地図に切り替わります。ローカルでは 01〜06 の index.html と 07 の lite.html をビルドなしで開けます。07 の通常版は HTTP(S) で配信してください。08 は index.html、09 は Retrace-v030.html を直接開けます。
 
 ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。
 
@@ -81,7 +90,8 @@ python3 05-first-contact/build.py --linked
 python3 06-orbital-system/build.py --linked
 python3 07-integration/build.py --site 07-integration
 python3 08-afterimage/build.py --site 08-afterimage
-node --test 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
+python3 09-retrace/build.py --site 09-retrace
+node --test 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
 PRIVATE LINE を単体で持ち出す場合は、次のコマンドですべての画像を埋め込んだ HTML を生成します。
