@@ -1,0 +1,6 @@
+[
+ {"id":"stars","en":"CONSTELLATION","sub":"六つの航跡","cover":"aster","accent":"#94ebff","music":"home","focus":[0.69,0.33],
+  "cue":{"portrait":["start","gift","dark","ask","quiet","promise","sun"],"stage":"deck","wide":["sun","dark"],"globe":["night"],"heroineSelect":"night"}},
+ {"id":"worldline","en":"WORLDLINE","sub":"七番岬の記録","cover":"light","accent":"#ffbb86","music":"table","focus":[0.66,0.35],
+  "cue":{"portrait":["lamp","watch","address","greeting","interval"],"wide":["return","final"],"globe":["choose","address"]}}
+]

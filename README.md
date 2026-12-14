@@ -1,6 +1,8 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。22作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。23件のStudyを収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+
+[全Studyの一覧](https://wedgew00d.github.io/hud-motion-studies/) ・ [演出を見比べる](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/) ・ [ASTER COREで遊ぶ](https://wedgew00d.github.io/hud-motion-studies/20-core/)
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -160,7 +162,17 @@
 
 [試遊する](https://wedgew00d.github.io/hud-motion-studies/19-lens/) ・ [操作方法](19-lens/) ・ [単体版 HTML](19-lens/Lens-v010.html) ・ [映像](19-lens/Lens-v010.mp4) ・ [制作メモ](19-lens/NOTES.md)
 
+### 20　ASTER CORE ／ ADV共通基盤
+
+[![『星を返す夜』で消灯まで一緒に過ごす相手を選ぶ](docs/core.jpg)](20-core/)
+
+**v0.1.0**　6人の個別ルートを持つ『星を返す夜』と、ひとつの物語を追う『最後の灯台』を収録。設定は共通、セーブ・既読・CG・回想は作品別です。DIRECTORとREVIEWから書き出した現在稿も、本編の記録を変更せずに試遊できます。
+
+[試遊する](https://wedgew00d.github.io/hud-motion-studies/20-core/) ・ [操作方法](20-core/) ・ [単体版 HTML](20-core/Core-v010.html) ・ [映像](20-core/Core-v010.mp4) ・ [制作メモ](20-core/NOTES.md)
+
 ## 試してみる
+
+- **ASTER CORE**　『星を返す夜』で澪を選び、セーブしたら「設定」からタイトルに戻ります。『最後の灯台』を読んだ後、元の作品の「つづきから」で澪の場面に戻れます。
 
 - **LENS**　「04 港湾都市」を選び、金色の光点が実景の灯台に変わる瞬間を「比較」で確かめられます。
 
@@ -223,6 +235,8 @@ python3 18-performance/build.py --site 18-performance --file 18-performance/Perf
 node --test 18-performance/test/*.cjs
 python3 19-lens/build.py --site 19-lens --file 19-lens/Lens-v010.html
 node --test 19-lens/test/*.cjs
+python3 20-core/build.py --site 20-core --file 20-core/Core-v010.html
+node --test 20-core/test/*.cjs
 node --test 12-checkpoint/test/*.test.cjs 11-dialogue/test/*.test.cjs 10-harmonics/test/*.test.cjs 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 

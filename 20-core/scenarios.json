@@ -1,0 +1,5024 @@
+{
+ "cast": [
+  {
+   "id": "reika",
+   "name": "星宮 礼華",
+   "en": "REIKA",
+   "role": "艦隊指揮官",
+   "color": "#ff89ac",
+   "eye": [
+    0.606,
+    0.236
+   ],
+   "i": 0
+  },
+  {
+   "id": "mio",
+   "name": "水瀬 澪",
+   "en": "MIO",
+   "role": "通信技師",
+   "color": "#77edff",
+   "eye": [
+    0.56,
+    0.256
+   ],
+   "i": 1
+  },
+  {
+   "id": "sera",
+   "name": "セラ・ヴァレン",
+   "en": "SERA",
+   "role": "テストパイロット",
+   "color": "#ffb26a",
+   "eye": [
+    0.4,
+    0.214
+   ],
+   "i": 2
+  },
+  {
+   "id": "ayano",
+   "name": "椎名 綾乃",
+   "en": "AYANO",
+   "role": "船医・植物学者",
+   "color": "#72efc1",
+   "eye": [
+    0.54,
+    0.245
+   ],
+   "i": 3
+  },
+  {
+   "id": "noa",
+   "name": "ノア・リード",
+   "en": "NOA",
+   "role": "機関主任",
+   "color": "#ffe371",
+   "eye": [
+    0.48,
+    0.24
+   ],
+   "i": 4
+  },
+  {
+   "id": "tamaki",
+   "name": "御影 環",
+   "en": "TAMAKI",
+   "role": "星図記録官",
+   "color": "#c0a1ff",
+   "eye": [
+    0.53,
+    0.255
+   ],
+   "i": 5
+  }
+ ],
+ "stars": {
+  "id": "stars",
+  "title": "星を返す夜",
+  "rev": 1,
+  "start": "night",
+  "nodes": {
+   "night": {
+    "id": "night",
+    "title": "星を返す夜",
+    "ch": 0,
+    "route": "",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "消灯まであと一分。誰と過ごそう。",
+      "id": "l0"
+     }
+    ],
+    "pic": "aster",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "reika",
+      "to": "reika.start",
+      "label": "星宮 礼華",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "mio",
+      "to": "mio.start",
+      "label": "水瀬 澪",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "sera",
+      "to": "sera.start",
+      "label": "セラ・ヴァレン",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "ayano",
+      "to": "ayano.start",
+      "label": "椎名 綾乃",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "noa",
+      "to": "noa.start",
+      "label": "ノア・リード",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "tamaki",
+      "to": "tamaki.start",
+      "label": "御影 環",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "reika.start": {
+    "id": "reika.start",
+    "title": "肩章を外すまで",
+    "ch": 0,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "星を返す夜くらい、私に消灯の号令をかけさせて。……あら。まだ灯りがひとつ残っているわ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.gift.keep": {
+    "id": "reika.gift.keep",
+    "title": "肩章を預かる",
+    "ch": 1,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "はい、もうひとつも。……軽い。こんなに軽かったかしら。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.gift.stay": {
+    "id": "reika.gift.stay",
+    "title": "上着を椅子に掛ける",
+    "ch": 1,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "ありがとう。これで今夜、少なくともこの椅子は艦長の代理が務まるわね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.gift": {
+    "id": "reika.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "肩章の金糸が光ってるのね。外すの、手伝ってくれる？",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "reika.gift.keep",
+      "label": "肩章を預かる",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "reika.gift.stay",
+      "label": "上着を椅子に掛ける",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "reika.dark": {
+    "id": "reika.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "照明がひとつずつ消える。窓ガラスから、制服を着た二人の姿が薄れていった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.ask.close": {
+    "id": "reika.ask.close",
+    "title": "君の笑った顔",
+    "ch": 3,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "……満点。まったく、暗くなるのを待って損をしたわ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.ask.look": {
+    "id": "reika.ask.look",
+    "title": "一つだけ残った灯り",
+    "ch": 3,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "それ、私のイヤリングよ。気づいたの、あなたが初めて。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.ask.listen": {
+    "id": "reika.ask.listen",
+    "title": "艦長代理の椅子",
+    "ch": 3,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "ふふっ、困った人。明日の朝礼も、あの子に任せましょうか。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.ask": {
+    "id": "reika.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "今、何が見えてる？　報告はできるだけ正確に。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "reika.ask.close",
+      "label": "君の笑った顔",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "reika.ask.look",
+      "label": "一つだけ残った灯り",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "reika.ask.listen",
+      "label": "艦長代理の椅子",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "reika.quiet": {
+    "id": "reika.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "消灯完了の報せが来た。礼華は返答の代わりに、俺の隣へ椅子を寄せた。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "reika.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.confide": {
+    "id": "reika.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "昔ね、消灯のあとも姿勢を崩せなかったの。今はあなたが、こうして笑わせてくれる。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.wait": {
+    "id": "reika.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "もう少しここにいて。静かなときに何を話せばいいのか、まだ慣れなくて。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.promise.yes": {
+    "id": "reika.promise.yes",
+    "title": "迎えに来ると約束する",
+    "ch": 6,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "では、私の部屋の扉を三度叩いて。最後の一度は小さくね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.promise.later": {
+    "id": "reika.promise.later",
+    "title": "朝食はこの部屋で",
+    "ch": 6,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "いいわ。料理長に伝えましょう。……二人分、って。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.promise": {
+    "id": "reika.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "夜明けに、一緒に艦橋へ戻らない？",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "reika.promise.yes",
+      "label": "迎えに来ると約束する",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "reika.promise.later",
+      "label": "朝食はこの部屋で",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "reika.sun": {
+    "id": "reika.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "水平線に、一筋の金色が差した。窓に映ったのは、目を細めてこちらを見ている一人の女性だった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "reika.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "reika.ending.light": {
+    "id": "reika.ending.light",
+    "title": "当直交代",
+    "ch": 9,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "命令、了解しました。明日はあなたが眠るまで、私がここにいる番ね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "reika.ending.near": {
+    "id": "reika.ending.near",
+    "title": "名札の裏側",
+    "ch": 9,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "いいわ。でも一度だけ。よく聞こえるように、こちらへ耳を貸して。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "reika.ending.vow": {
+    "id": "reika.ending.vow",
+    "title": "三度目は小さく",
+    "ch": 9,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "二度目で開けてしまったら、ごめんなさい。きっと待ちきれないから。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "reika.ending.secret": {
+    "id": "reika.ending.secret",
+    "title": "星を預かる人",
+    "ch": 9,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "……その代わり、今夜の私は、ただの礼華よ。あなたもその敬語、預けていって。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "reika.last": {
+    "id": "reika.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "reika",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "当直さん。最後にひとつ、私に命令してみて。",
+      "id": "l0"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "reika.ending.light",
+      "label": "おやすみ、艦長",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "reika.ending.near",
+      "label": "名前で呼んでほしい",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "reika.ending.vow",
+      "label": "扉の合図を忘れないで",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "reika.ending.secret",
+      "label": "肩章は明日まで俺に",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "mio.start": {
+    "id": "mio.start",
+    "title": "片耳の星空",
+    "ch": 0,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "今夜、艦の明かりを全部消すんです。地上の人たちに、星空を八分だけ返すために。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.gift.keep": {
+    "id": "mio.gift.keep",
+    "title": "片耳を借りる",
+    "ch": 1,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "あっ、そっちは私の……。いえ、そのままで。もう、あたたかくなってる。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.gift.stay": {
+    "id": "mio.gift.stay",
+    "title": "隣の席に座る",
+    "ch": 1,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "そんなに近くだと、マイクが私の心臓の音まで拾っちゃいますよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.gift": {
+    "id": "mio.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "真っ暗になる前に、これを。……片方ずつでも、聞こえますか？",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "mio.gift.keep",
+      "label": "片耳を借りる",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "mio.gift.stay",
+      "label": "隣の席に座る",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "mio.dark": {
+    "id": "mio.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "照明が落ちた。澪の手元には、地上から届く六つの波形だけが淡く浮いている。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.ask.close": {
+    "id": "mio.ask.close",
+    "title": "二人の笑い声",
+    "ch": 3,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "正解です。……昨日、試験中にマイクを切り忘れて。消すの、惜しくて。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.ask.look": {
+    "id": "mio.ask.look",
+    "title": "波の音",
+    "ch": 3,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "ふふ、海に聞こえます？　じゃあこのまま、二人で海にいることにしましょう。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.ask.listen": {
+    "id": "mio.ask.listen",
+    "title": "もう一度聴かせて",
+    "ch": 3,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "はい。実は、そう言ってくれるのを待ってました。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.ask": {
+    "id": "mio.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "最後の一本、何の音に聞こえますか？",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "mio.ask.close",
+      "label": "二人の笑い声",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "mio.ask.look",
+      "label": "波の音",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "mio.ask.listen",
+      "label": "もう一度聴かせて",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "mio.quiet": {
+    "id": "mio.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "微かな笑い声が一周するたび、澪は再生位置をほんの少し巻き戻した。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "mio.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.confide": {
+    "id": "mio.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "地上には送ってません。二人だけの音まで、返さなくていいでしょう？",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.wait": {
+    "id": "mio.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "音を消してみますね。……ほら。息をするだけでも、こんなに響く。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.promise.yes": {
+    "id": "mio.promise.yes",
+    "title": "地上から俺を呼んで",
+    "ch": 6,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "はい。合図は鈴を二回。どんなに遠くても、聞き分けてくださいね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.promise.later": {
+    "id": "mio.promise.later",
+    "title": "この席を空けておくよ",
+    "ch": 6,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "じゃあ、窓側を。……本当は、あなたがいる側がいいです。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.promise": {
+    "id": "mio.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "来年の星返しには、私、地上にいるかもしれません。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "mio.promise.yes",
+      "label": "地上から俺を呼んで",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "mio.promise.later",
+      "label": "この席を空けておくよ",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "mio.sun": {
+    "id": "mio.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "地平線から青い光がにじむ。いつの間にか、澪の指と俺の指が同じ再生キーに触れていた。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "mio.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "mio.ending.light": {
+    "id": "mio.ending.light",
+    "title": "朝の試験放送",
+    "ch": 9,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "おはようございます。今日もよく聞こえますか？　……はい、私もです。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "mio.ending.near": {
+    "id": "mio.ending.near",
+    "title": "波形の続き",
+    "ch": 9,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "録音するって思うと緊張して……ふふっ。あ、今のところ、絶対に消さないで。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "mio.ending.vow": {
+    "id": "mio.ending.vow",
+    "title": "八分後の受信",
+    "ch": 9,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "こちら、水瀬。受信しました。……来年もこの声を、いちばんに探してください。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "mio.ending.secret": {
+    "id": "mio.ending.secret",
+    "title": "遅延、ゼロ",
+    "ch": 9,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "……好き、って。今、両方から聞こえました。私も同じこと、言おうとしてました。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "mio.last": {
+    "id": "mio.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "mio",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "最後の一秒に、何を残しましょうか。",
+      "id": "l0"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "mio.ending.light",
+      "label": "おはようを録ろう",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "mio.ending.near",
+      "label": "二人でもう一度笑おう",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "mio.ending.vow",
+      "label": "鈴を二回、鳴らす",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "mio.ending.secret",
+      "label": "借りた片耳に囁く",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "sera.start": {
+    "id": "sera.start",
+    "title": "飛ばない夜",
+    "ch": 0,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "今夜は八分間、どの船も飛んじゃいけないんだってさ。……よし、あたしと競争しよう！",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.gift.keep": {
+    "id": "sera.gift.keep",
+    "title": "飛行機を受け取る",
+    "ch": 1,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "ちょっと、まだ裏返さない！　反対の翼には、もうあたしが書いたから。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.gift.stay": {
+    "id": "sera.gift.stay",
+    "title": "二人で一機折ろう",
+    "ch": 1,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "じゃあ鼻先はあたしに任せて。ここだけは、譲れないんだよね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.gift": {
+    "id": "sera.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "ほら、紙飛行機。片翼に願い事をひとつ書くんだ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "sera.gift.keep",
+      "label": "飛行機を受け取る",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "sera.gift.stay",
+      "label": "二人で一機折ろう",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "sera.dark": {
+    "id": "sera.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "格納庫の誘導灯が端から消えた。最後の一本が、走り出すセラの背中を照らした。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.ask.close": {
+    "id": "sera.ask.close",
+    "title": "俺のところに戻ってきて",
+    "ch": 3,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "ふーん。帰ってくる場所まで用意してくれるんだ。じゃ、行ってきます！",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.ask.look": {
+    "id": "sera.ask.look",
+    "title": "白線のところまで",
+    "ch": 3,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "了解っ！　……あっ、白線まで消えた！",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.ask.listen": {
+    "id": "sera.ask.listen",
+    "title": "星に届くところまで",
+    "ch": 3,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "いいね、そういう無茶。あたし、得意だよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.ask": {
+    "id": "sera.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "位置について……あれ。ゴール、決めてなかったな？",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "sera.ask.close",
+      "label": "俺のところに戻ってきて",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "sera.ask.look",
+      "label": "白線のところまで",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "sera.ask.listen",
+      "label": "星に届くところまで",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "sera.quiet": {
+    "id": "sera.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "紙の翼が空気をとらえ、弧を描いた。二人の足元に、そっと滑り込んでくる。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "sera.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.confide": {
+    "id": "sera.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "知ってた？　これ、戻ってくるように折ってあるんだ。あんたがここにいるからさ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.wait": {
+    "id": "sera.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "やっぱり軽すぎたかな。ね、今度は願い事、もう少し欲張って書こうよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.promise.yes": {
+    "id": "sera.promise.yes",
+    "title": "無線で見送るよ",
+    "ch": 6,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "じゃあ、離陸のときは名前で呼んで。番号なんかじゃなくてさ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.promise.later": {
+    "id": "sera.promise.later",
+    "title": "窓に大きく手を振る",
+    "ch": 6,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "それなら絶対見つける。あたし、目はいいんだ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.promise": {
+    "id": "sera.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "明日の初飛行、地上から見えるらしいよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "sera.promise.yes",
+      "label": "無線で見送るよ",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "sera.promise.later",
+      "label": "窓に大きく手を振る",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "sera.sun": {
+    "id": "sera.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "朝の光に透かすと、紙の翼に丸い文字が浮いた。セラが慌てて俺の手をつかむ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "sera.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "sera.ending.light": {
+    "id": "sera.ending.light",
+    "title": "格納庫の秘密",
+    "ch": 9,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "へへっ、じゃあ帰ってくる理由、ひとつ増えたな！",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "sera.ending.near": {
+    "id": "sera.ending.near",
+    "title": "複座式",
+    "ch": 9,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "あ、ずるい。それ書いたら、どこ行くにも一緒になっちゃうじゃん。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "sera.ending.vow": {
+    "id": "sera.ending.vow",
+    "title": "名前で呼んで",
+    "ch": 9,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "……うん。なんか今、すっごく、ただいまって言いたくなった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "sera.ending.secret": {
+    "id": "sera.ending.secret",
+    "title": "同じ願い",
+    "ch": 9,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "うそ、二人とも「無事に帰る」って書いたの？　……じゃ、約束。絶対に守るよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "sera.last": {
+    "id": "sera.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "sera",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "……答え合わせ、する？",
+      "id": "l0"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "sera.ending.light",
+      "label": "次の飛行までお預け",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "sera.ending.near",
+      "label": "翼に二人の名前を書く",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "sera.ending.vow",
+      "label": "セラ、いってらっしゃい",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "sera.ending.secret",
+      "label": "預かった翼を開く",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "ayano.start": {
+    "id": "ayano.start",
+    "title": "暗闇に咲く花",
+    "ch": 0,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "星返しの消灯を、あなたよりずっと楽しみにしていた子がいるの。ほら、この鉢の中。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.gift.keep": {
+    "id": "ayano.gift.keep",
+    "title": "名札を受け取る",
+    "ch": 1,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "お行儀のいい手ね。でも、何も書いてないでしょう？　まだ名前がないの。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.gift.stay": {
+    "id": "ayano.gift.stay",
+    "title": "鉢を窓辺へ運ぶ",
+    "ch": 1,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "ふふ、力持ち。私まで一緒に運ばれそうな勢いだったわ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.gift": {
+    "id": "ayano.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "一晩しか咲かない花よ。あなたが名札を持っていてくれる？",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "ayano.gift.keep",
+      "label": "名札を受け取る",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "ayano.gift.stay",
+      "label": "鉢を窓辺へ運ぶ",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "ayano.dark": {
+    "id": "ayano.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "育成灯が静かに落ちる。綾乃の眼鏡に映っていた俺の顔が、小さな星に変わった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.ask.close": {
+    "id": "ayano.ask.close",
+    "title": "君の髪の香り",
+    "ch": 3,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "……それは、私が近すぎたせいね。もう少し、このままでいい？",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.ask.look": {
+    "id": "ayano.ask.look",
+    "title": "雨上がりの土",
+    "ch": 3,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "ええ。ここで生まれた子なのに、地球のことを知ってるみたい。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.ask.listen": {
+    "id": "ayano.ask.listen",
+    "title": "少し焦げたコーヒー",
+    "ch": 3,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "あら、ばれちゃった。あなたが来ると思って、淹れるのを練習してたの。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.ask": {
+    "id": "ayano.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "目を閉じて。どんな匂いがする？",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "ayano.ask.close",
+      "label": "君の髪の香り",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "ayano.ask.look",
+      "label": "雨上がりの土",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "ayano.ask.listen",
+      "label": "少し焦げたコーヒー",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "ayano.quiet": {
+    "id": "ayano.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "かすかな音がした。まるで紙をほどくように、白い花びらが一枚ずつ開いていく。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "ayano.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.confide": {
+    "id": "ayano.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "見届けてくれる人がいるって、こんなに嬉しいことなのね。私も、花も。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.wait": {
+    "id": "ayano.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "この花の脈を測れたら面白いのに。……あなたのは、測ってもいい？",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.promise.yes": {
+    "id": "ayano.promise.yes",
+    "title": "次の種を一緒に育てよう",
+    "ch": 6,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "約束よ。水やりは朝六時。起こしに行くから、覚悟してね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.promise.later": {
+    "id": "ayano.promise.later",
+    "title": "このまま覚えておく",
+    "ch": 6,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "いい記憶力ね。忘れたら、何度でも私が話してあげる。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.promise": {
+    "id": "ayano.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "朝にはしぼんでしまうわ。何か、残しておきましょうか。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "ayano.promise.yes",
+      "label": "次の種を一緒に育てよう",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "ayano.promise.later",
+      "label": "このまま覚えておく",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "ayano.sun": {
+    "id": "ayano.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "光が戻る。花が閉じる寸前、綾乃の指に小さな種がひと粒、転がった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ayano.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ayano.ending.light": {
+    "id": "ayano.ending.light",
+    "title": "温室の一等星",
+    "ch": 9,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "今夜から温室の地図にも、星がひとつ増えるわね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "ayano.ending.near": {
+    "id": "ayano.ending.near",
+    "title": "照れ屋の学名",
+    "ch": 9,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "まあ。毎朝、自分の名前で呼びかけなきゃいけないの？　手伝ってよね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "ayano.ending.vow": {
+    "id": "ayano.ending.vow",
+    "title": "二人分の朝",
+    "ch": 9,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "寝坊したら罰として、特別に苦いコーヒーを二人で飲みましょう。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "ayano.ending.secret": {
+    "id": "ayano.ending.secret",
+    "title": "記念日",
+    "ch": 9,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "名前をつけないのね。……ええ、いいわ。来年もここで、同じ日をお祝いしましょう。",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "ayano.last": {
+    "id": "ayano.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "ayano",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "さあ、この子に名前をつけるなら？",
+      "id": "l0"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "ayano.ending.light",
+      "label": "一番星",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "ayano.ending.near",
+      "label": "綾乃の花",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "ayano.ending.vow",
+      "label": "朝六時",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "ayano.ending.secret",
+      "label": "白い名札に今日の日付を",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "noa.start": {
+    "id": "noa.start",
+    "title": "八分間の休暇",
+    "ch": 0,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "聞こえる？　この低い音。今夜は八分だけ、こいつも私も休みをもらえる。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.gift.keep": {
+    "id": "noa.gift.keep",
+    "title": "腕時計をはめる",
+    "ch": 1,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "あれ、ぴったりだ。返してもらう口実、ちゃんと用意しとかなきゃね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.gift.stay": {
+    "id": "noa.gift.stay",
+    "title": "壁の時計を一緒に見る",
+    "ch": 1,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "真面目だなあ。あっちの時計、消灯したら見えないのに。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.gift": {
+    "id": "noa.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "当直の印に、私の時計を持っててよ。針が止まったら教えて。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "noa.gift.keep",
+      "label": "腕時計をはめる",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "noa.gift.stay",
+      "label": "壁の時計を一緒に見る",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "noa.dark": {
+    "id": "noa.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "規則正しい振動が足の裏から消えた。ノアは工具箱を閉め、その上に腰を下ろした。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.ask.close": {
+    "id": "noa.ask.close",
+    "title": "俺の肩で寝ていいよ",
+    "ch": 3,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "本気？　私、寝起きに抱きつく癖あるけど。……もう遅いからね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.ask.look": {
+    "id": "noa.ask.look",
+    "title": "工具の名前を教えて",
+    "ch": 3,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "そいつはリリー。こっちはベス。え、そういう名前じゃないって？",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.ask.listen": {
+    "id": "noa.ask.listen",
+    "title": "何もしない練習",
+    "ch": 3,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "難しい注文だな。ちょっと手、押さえてて。すぐ何か触っちゃうから。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.ask": {
+    "id": "noa.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "さて、八分の休み。主任の私に何をさせる？",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "noa.ask.close",
+      "label": "俺の肩で寝ていいよ",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "noa.ask.look",
+      "label": "工具の名前を教えて",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "noa.ask.listen",
+      "label": "何もしない練習",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "noa.quiet": {
+    "id": "noa.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "艦の奥で金属が冷えて鳴る。そのたびに、彼女の指が反射的に動いた。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "noa.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.confide": {
+    "id": "noa.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "機械ってさ、止まっても誰かが待っててくれるだろ。私にも、そういう人がいるといいな。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.wait": {
+    "id": "noa.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "まだ半分しか経ってないのか。休むのって、意外と長いんだね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.promise.yes": {
+    "id": "noa.promise.yes",
+    "title": "君の休みに合わせる",
+    "ch": 6,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "いいねえ。じゃあ来月、丸一日止めちゃおうか。私だけね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.promise.later": {
+    "id": "noa.promise.later",
+    "title": "交代表を調べておく",
+    "ch": 6,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "はいはい、返事は書面で。……手書きがいいな。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.promise": {
+    "id": "noa.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "次の休みも、君が当直？",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "noa.promise.yes",
+      "label": "君の休みに合わせる",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "noa.promise.later",
+      "label": "交代表を調べておく",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "noa.sun": {
+    "id": "noa.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "機関がまた低く歌い始めた。それでも彼女は、しばらく立ち上がらなかった。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "noa.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "noa.ending.light": {
+    "id": "noa.ending.light",
+    "title": "休暇証明書",
+    "ch": 9,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "よし、主任権限で君にも同じ休暇をあげる。ちゃんと取れよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "noa.ending.near": {
+    "id": "noa.ending.near",
+    "title": "九分目の静けさ",
+    "ch": 9,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "そっか。あと一分だけ……もう一度、隣に座ってくれる？",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "noa.ending.vow": {
+    "id": "noa.ending.vow",
+    "title": "休日の予定",
+    "ch": 9,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "了解。じゃ、朝一番の便ね。工具を置いて出かけるの、何年ぶりかな。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "noa.ending.secret": {
+    "id": "noa.ending.secret",
+    "title": "ずるい時計",
+    "ch": 9,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "ばれた？　君といるときだけ、一分が長くなればいいと思ったんだ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "noa.last": {
+    "id": "noa.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "noa",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "八分ぴったり。で、私の休みはどうだった？",
+      "id": "l0"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "noa.ending.light",
+      "label": "合格、次も頼む",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "noa.ending.near",
+      "label": "もう少し休んでほしい",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "noa.ending.vow",
+      "label": "次の休みは地上へ",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "noa.ending.secret",
+      "label": "この時計、止まってたよ",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "tamaki.start": {
+    "id": "tamaki.start",
+    "title": "名もなき星座",
+    "ch": 0,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "今夜だけ、この艦は地上の夜空から消えます。私たちの代わりに、どの星が見えるでしょう。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.gift",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.gift.keep": {
+    "id": "tamaki.gift.keep",
+    "title": "半分を受け取る",
+    "ch": 1,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "ありがとうございます。その紙、実は私の子供のころの落書きなんですよ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.gift.stay": {
+    "id": "tamaki.gift.stay",
+    "title": "二人で広げてみる",
+    "ch": 1,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "あら、すぐに答えを見つけてしまいそう。それは、少し惜しいですね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.dark",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.gift": {
+    "id": "tamaki.gift",
+    "title": "預かりもの",
+    "ch": 1,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "古い星図の切れ端です。半分、持っていただけますか。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "keep",
+      "to": "tamaki.gift.keep",
+      "label": "半分を受け取る",
+      "flag": "token",
+      "add": 1
+     },
+     {
+      "id": "stay",
+      "to": "tamaki.gift.stay",
+      "label": "二人で広げてみる",
+      "flag": "stay",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "tamaki.dark": {
+    "id": "tamaki.dark",
+    "title": "消灯",
+    "ch": 2,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "ドームを縁取る灯りが消えた。最後の反射が抜けた瞬間、星は一斉に近づいた。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.ask",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.ask.close": {
+    "id": "tamaki.ask.close",
+    "title": "君の指をなぞる",
+    "ch": 3,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "……くすぐったい。そんなふうに線を引く人は、初めてです。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.ask.look": {
+    "id": "tamaki.ask.look",
+    "title": "空を渡る船の形に",
+    "ch": 3,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "私と同じです。ほら、ここが窓。あなたの立っている場所です。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.ask.listen": {
+    "id": "tamaki.ask.listen",
+    "title": "一つだけ、残しておく",
+    "ch": 3,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "なるほど。最後の星が、どこへ行くかは自由なんですね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.quiet",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.ask": {
+    "id": "tamaki.ask",
+    "title": "暗闇の問い",
+    "ch": 3,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "この六つの点、あなたならどう結びますか？",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "close",
+      "to": "tamaki.ask.close",
+      "label": "君の指をなぞる",
+      "flag": "close",
+      "add": 1
+     },
+     {
+      "id": "look",
+      "to": "tamaki.ask.look",
+      "label": "空を渡る船の形に",
+      "flag": "look",
+      "add": 0
+     },
+     {
+      "id": "listen",
+      "to": "tamaki.ask.listen",
+      "label": "一つだけ、残しておく",
+      "flag": "listen",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "tamaki.quiet": {
+    "id": "tamaki.quiet",
+    "title": "静けさ",
+    "ch": 4,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "環が天球儀をゆっくり回す。どこにも属さない小さな点が、窓の端から流れてきた。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.confide",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2
+      }
+     },
+     {
+      "id": "e1",
+      "to": "tamaki.wait",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.confide": {
+    "id": "tamaki.confide",
+    "title": "打ち明け話",
+    "ch": 5,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "あの点は、この艦です。昔の私は、ここから誰かが手を振ってくれると信じていました。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.wait": {
+    "id": "tamaki.wait",
+    "title": "短い沈黙",
+    "ch": 5,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "星図に残せることは、ほんの少しです。たとえば今、あなたが笑ったことも。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.promise",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.promise.yes": {
+    "id": "tamaki.promise.yes",
+    "title": "一緒に手を振ろう",
+    "ch": 6,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "はい。……どうか見つけてください。昔の私にも、届くくらい大きく。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.promise.later": {
+    "id": "tamaki.promise.later",
+    "title": "星に名前をつけよう",
+    "ch": 6,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "二人の名前から一文字ずつ。……冗談です。半分だけ。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.sun",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.promise": {
+    "id": "tamaki.promise",
+    "title": "次の約束",
+    "ch": 6,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "向こうの誰かが、今も見上げていたら。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "yes",
+      "to": "tamaki.promise.yes",
+      "label": "一緒に手を振ろう",
+      "flag": "pledge",
+      "add": 1
+     },
+     {
+      "id": "later",
+      "to": "tamaki.promise.later",
+      "label": "星に名前をつけよう",
+      "flag": "later",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "tamaki.sun": {
+    "id": "tamaki.sun",
+    "title": "薄明",
+    "ch": 7,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "窓に朝の色が戻った。環は星図を畳みかけ、ふと、俺の手元を見た。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "tamaki.last",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tamaki.ending.light": {
+    "id": "tamaki.ending.light",
+    "title": "観測日誌",
+    "ch": 9,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "終了時刻は、あなたがここを出るときに。もう少し、空けておきますね。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "tamaki.ending.near": {
+    "id": "tamaki.ending.near",
+    "title": "余白の二人",
+    "ch": 9,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "それでは私の記録にも、あなたがいたことを書かなくては。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "tamaki.ending.vow": {
+    "id": "tamaki.ending.vow",
+    "title": "地上からの光",
+    "ch": 9,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "……ええ。あの小さな瞬きは、きっと私たちへの返事でした。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "tamaki.ending.secret": {
+    "id": "tamaki.ending.secret",
+    "title": "七つ目の星",
+    "ch": 9,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "ほら、重ねるとここに穴が開くんです。今、私たちがいる場所。……二人でひとつの星です。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "tamaki.last": {
+    "id": "tamaki.last",
+    "title": "最後の一言",
+    "ch": 8,
+    "route": "tamaki",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "記録の最後に、一行だけ空きがあります。",
+      "id": "l0"
+     }
+    ],
+    "pic": "tamaki",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "light",
+      "to": "tamaki.ending.light",
+      "label": "観測終了と書く",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "near",
+      "to": "tamaki.ending.near",
+      "label": "隣に君がいたこと",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 1
+      }
+     },
+     {
+      "id": "vow",
+      "to": "tamaki.ending.vow",
+      "label": "返事が見えた、と書く",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "pledge"
+      }
+     },
+     {
+      "id": "secret",
+      "to": "tamaki.ending.secret",
+      "label": "二枚の星図を重ねる",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "min": 2,
+       "has": "token"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   }
+  },
+  "chapters": [
+   {
+    "title": "夜の招待",
+    "time": "04:52",
+    "place": "観測デッキ",
+    "x": -467,
+    "y": 174
+   },
+   {
+    "title": "預かりもの",
+    "time": "04:53",
+    "place": "観測デッキ",
+    "x": -362,
+    "y": 79
+   },
+   {
+    "title": "消灯",
+    "time": "04:54",
+    "place": "観測デッキ",
+    "x": -257,
+    "y": -102
+   },
+   {
+    "title": "暗闇の問い",
+    "time": "04:55",
+    "place": "観測デッキ",
+    "x": -152,
+    "y": -172
+   },
+   {
+    "title": "静けさ",
+    "time": "04:56",
+    "place": "観測デッキ",
+    "x": -47,
+    "y": -53
+   },
+   {
+    "title": "心の距離",
+    "time": "04:57",
+    "place": "観測デッキ",
+    "x": 58,
+    "y": 123
+   },
+   {
+    "title": "次の約束",
+    "time": "04:58",
+    "place": "観測デッキ",
+    "x": 163,
+    "y": 165
+   },
+   {
+    "title": "薄明",
+    "time": "04:59",
+    "place": "観測デッキ",
+    "x": 268,
+    "y": 27
+   },
+   {
+    "title": "最後の一言",
+    "time": "04:59",
+    "place": "観測デッキ",
+    "x": 373,
+    "y": -141
+   },
+   {
+    "title": "星を返す朝",
+    "time": "05:00",
+    "place": "観測デッキ",
+    "x": 478,
+    "y": -155
+   }
+  ]
+ },
+ "worldline": {
+  "id": "worldline",
+  "title": "最後の灯台",
+  "rev": 1,
+  "start": "lamp",
+  "nodes": {
+   "lamp": {
+    "id": "lamp",
+    "title": "七番岬の消灯式",
+    "ch": 0,
+    "route": "",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "午前五時十二分。最後の連絡船が出たら、あの灯台を消すわ。",
+      "id": "l0"
+     },
+     {
+      "actor": "mio",
+      "text": "あの、艦長。灯台が光るたびに、沖でもう一つ光ります。七秒遅れて。",
+      "id": "l1"
+     },
+     {
+      "actor": "sera",
+      "text": "沖って……あそこ、去年、海に沈んだ街だよ？",
+      "id": "l2"
+     }
+    ],
+    "pic": "light",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "watch",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "watch": {
+    "id": "watch",
+    "title": "当直日誌",
+    "ch": 0,
+    "route": "",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "二十年つけてきた当直日誌の、最後の一行だけが空いていた。",
+      "id": "l0"
+     },
+     {
+      "actor": "mio",
+      "text": "「異常なし」って書くの、少しだけ待ってくれませんか。",
+      "id": "l1"
+     },
+     {
+      "actor": "me",
+      "text": "わかった。最後の一行は、二人で書こう。",
+      "id": "l2"
+     }
+    ],
+    "pic": "deck",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "choose",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "choose": {
+    "id": "choose",
+    "title": "どこで光を待つ？",
+    "ch": 1,
+    "route": "",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "次に灯台が回るまで、一分。私たちのうち、誰と確かめる？",
+      "id": "l0"
+     }
+    ],
+    "pic": "bay",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "sound",
+      "to": "sound",
+      "label": "澪と音を拾う",
+      "flag": "voice",
+      "add": 0
+     },
+     {
+      "id": "wing",
+      "to": "wing",
+      "label": "セラと上空へ出る",
+      "flag": "sky",
+      "add": 0
+     },
+     {
+      "id": "log",
+      "to": "log",
+      "label": "礼華と日誌を開く",
+      "flag": "paper",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "sound": {
+    "id": "sound",
+    "title": "息継ぎの音",
+    "ch": 1,
+    "route": "",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "私のイヤホン、左だけどうぞ。波が引いたところで……ほら。",
+      "id": "l0"
+     },
+     {
+      "actor": "log",
+      "text": "小さく、息を吸う音。誰かが灯台の光を数えている。",
+      "id": "l1"
+     },
+     {
+      "actor": "mio",
+      "text": "機械じゃない。人が、あの七秒を待ってるんです。",
+      "id": "l2"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "address",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "wing": {
+    "id": "wing",
+    "title": "真上から見た海",
+    "ch": 1,
+    "route": "",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "手、貸して。旋回するよ。……あの光、家の形に並んでる！",
+      "id": "l0"
+     },
+     {
+      "actor": "log",
+      "text": "上空から見た波の間に、長い通りと、小さな四角が四十七個。",
+      "id": "l1"
+     },
+     {
+      "actor": "sera",
+      "text": "灯台に向いてるのは、どの家も窓があったほうだ。",
+      "id": "l2"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "address",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "log": {
+    "id": "log",
+    "title": "日誌の余白",
+    "ch": 1,
+    "route": "",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "灯台守の最後のページ。読んでくれる？　私、この字に弱いの。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "「七秒待てば、うちの窓から女房が合図を返す」",
+      "id": "l1"
+     },
+     {
+      "actor": "reika",
+      "text": "……私の父の字よ。報告に書き残すようなことじゃないのにね。",
+      "id": "l2"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "address",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "address": {
+    "id": "address",
+    "title": "四十七の住所",
+    "ch": 2,
+    "route": "",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "消した地番を古い海図から戻しました。光の位置は、旧市街の四十七軒。",
+      "id": "l0"
+     },
+     {
+      "actor": "mio",
+      "text": "今度は近くの船から、声が入ります。連絡船「白帆」です。",
+      "id": "l1"
+     },
+     {
+      "actor": "sera",
+      "text": "船の後ろに細い綱が見える。あの人たち、何を曳いてるの？",
+      "id": "l2"
+     }
+    ],
+    "pic": "bay",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "keeper",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "keeper": {
+    "id": "keeper",
+    "title": "海に浮かぶ窓",
+    "ch": 2,
+    "route": "",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "瓶ですよ。引っ越しの前に、それぞれの家の窓ガラスで吹いたんです。",
+      "id": "l0"
+     },
+     {
+      "actor": "tamaki",
+      "text": "年に一度、故郷の真上で灯りを入れる。今夜が最後だそうです。",
+      "id": "l1"
+     }
+    ],
+    "pic": "light",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "freight",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "freight": {
+    "id": "freight",
+    "title": "一箱分の余白",
+    "ch": 3,
+    "route": "",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "船から預かった荷物だ。朝の展示に持っていくには、一箱しか間に合わない。",
+      "id": "l0"
+     },
+     {
+      "actor": "ayano",
+      "text": "片方は窓辺で育てていた花の種。もう片方には、あの街の音が入ってます。",
+      "id": "l1"
+     }
+    ],
+    "pic": "hangar",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "seed",
+      "to": "seed",
+      "label": "綾乃の種箱を運ぶ",
+      "flag": "seed",
+      "add": 0
+     },
+     {
+      "id": "tape",
+      "to": "tape",
+      "label": "ノアの録音箱を運ぶ",
+      "flag": "tape",
+      "add": 0
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "seed": {
+    "id": "seed",
+    "title": "潮に強い花",
+    "ch": 3,
+    "route": "",
+    "lines": [
+     {
+      "actor": "ayano",
+      "text": "どの封筒にも住所が書いてあるでしょう。新しい港に同じ並びで植えるの。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "春になったら、海の上からでも道がわかるな。",
+      "id": "l1"
+     },
+     {
+      "actor": "ayano",
+      "text": "ええ。そのときは、あなたが最初のお客様。",
+      "id": "l2"
+     }
+    ],
+    "pic": "ayano",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "interval",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "tape": {
+    "id": "tape",
+    "title": "古いマイク",
+    "ch": 3,
+    "route": "",
+    "lines": [
+     {
+      "actor": "noa",
+      "text": "録音の最後、七秒だけ空いてるんだ。消し忘れじゃないよ。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "灯台が光ってから、家が答えるまでの七秒か。",
+      "id": "l1"
+     },
+     {
+      "actor": "noa",
+      "text": "そう。誰かの「ただいま」を待つための、ちゃんとした空白だ。",
+      "id": "l2"
+     }
+    ],
+    "pic": "noa",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "interval",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "interval": {
+    "id": "interval",
+    "title": "灯りを待つ間",
+    "ch": 4,
+    "route": "",
+    "lines": [
+     {
+      "actor": "tamaki",
+      "text": "船を新港に誘導します。その間、観測デッキへ戻ってください。",
+      "id": "l0"
+     },
+     {
+      "actor": "noa",
+      "text": "さっき一緒にいた人が、そこで待ってる。熱いのを二つ、渡しておいたよ。",
+      "id": "l1"
+     }
+    ],
+    "pic": "deck",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "ear",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "voice"
+      }
+     },
+     {
+      "id": "e1",
+      "to": "hand",
+      "label": "",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "sky"
+      }
+     },
+     {
+      "id": "e2",
+      "to": "margin",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "ear": {
+    "id": "ear",
+    "title": "左耳の秘密",
+    "ch": 4,
+    "route": "",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "左の音、小さくなかったですか？　私、あれだけ少し絞ってるんです。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "どうして左だけ？",
+      "id": "l1"
+     },
+     {
+      "actor": "mio",
+      "text": "いつもあなたが立つ側だから。通信が入っても、声、聞き逃したくなくて。",
+      "id": "l2"
+     }
+    ],
+    "pic": "mio",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "return",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "hand": {
+    "id": "hand",
+    "title": "降りてからも",
+    "ch": 4,
+    "route": "",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "もう旋回しないよ。……なのにまだ、手、握ってくれてるんだね。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "離してほしい？",
+      "id": "l1"
+     },
+     {
+      "actor": "sera",
+      "text": "ううん。次の光が見えるまで。……見えなかったら、もう一周。",
+      "id": "l2"
+     }
+    ],
+    "pic": "sera",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "return",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "margin": {
+    "id": "margin",
+    "title": "父の万年筆",
+    "ch": 4,
+    "route": "",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "父の日誌を笑えないわ。今朝の欄にもう、あなたのことを二行も書いたもの。",
+      "id": "l0"
+     },
+     {
+      "actor": "me",
+      "text": "任務の報告に？",
+      "id": "l1"
+     },
+     {
+      "actor": "reika",
+      "text": "私の日誌に。こっちは……あなたにだけ、読んでほしいの。",
+      "id": "l2"
+     }
+    ],
+    "pic": "reika",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "return",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "return": {
+    "id": "return",
+    "title": "最後の乗客",
+    "ch": 5,
+    "route": "",
+    "lines": [
+     {
+      "actor": "sera",
+      "text": "白帆が入った！　船の窓から、おばあちゃんが一人、こっちを見てる。",
+      "id": "l0"
+     },
+     {
+      "actor": "ayano",
+      "text": "以前、灯台守の奥様だった方です。ずっと船に乗って、合図を返していたのよ。",
+      "id": "l1"
+     },
+     {
+      "actor": "reika",
+      "text": "……母さん。あの家がなくなったあとも、ずっと？",
+      "id": "l2"
+     }
+    ],
+    "pic": "sun",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "greeting",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "greeting": {
+    "id": "greeting",
+    "title": "余白の使い道",
+    "ch": 5,
+    "route": "",
+    "lines": [
+     {
+      "actor": "mio",
+      "text": "船から伝言です。「今日は、灯台のほうから返事がほしい」",
+      "id": "l0"
+     },
+     {
+      "actor": "noa",
+      "text": "昔の灯台のマイク、まだ生きてるよ。あんたが送れる。",
+      "id": "l1"
+     },
+     {
+      "actor": "reika",
+      "text": "お願い。あの人が待っていた七秒に、何か、返してあげて。",
+      "id": "l2"
+     }
+    ],
+    "pic": "light",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "e0",
+      "to": "final",
+      "label": "",
+      "flag": "",
+      "add": 0
+     }
+    ],
+    "pick": false,
+    "end": false
+   },
+   "final": {
+    "id": "final",
+    "title": "誰の声を届ける？",
+    "ch": 6,
+    "route": "",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "一周、また一周。最後の光が海を撫でる。俺はマイクの前で息を吸った。",
+      "id": "l0"
+     }
+    ],
+    "pic": "lounge",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [
+     {
+      "id": "me",
+      "to": "end.home",
+      "label": "当直として「おかえり」を",
+      "flag": "",
+      "add": 0
+     },
+     {
+      "id": "flower",
+      "to": "end.seed",
+      "label": "春の招待状を読む",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "seed"
+      }
+     },
+     {
+      "id": "street",
+      "to": "end.tape",
+      "label": "街の朝をもう一度流す",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "tape"
+      }
+     },
+     {
+      "id": "family",
+      "to": "end.letter",
+      "label": "礼華に父の日誌を手渡す",
+      "flag": "",
+      "add": 0,
+      "if": {
+       "has": "paper"
+      }
+     }
+    ],
+    "pick": true,
+    "end": false
+   },
+   "end.home": {
+    "id": "end.home",
+    "title": "七秒目のただいま",
+    "ch": 7,
+    "route": "",
+    "lines": [
+     {
+      "actor": "me",
+      "text": "こちら七番岬。当直より、白帆の皆さんへ。……おかえりなさい。",
+      "id": "l0"
+     },
+     {
+      "actor": "mio",
+      "text": "返事、きました。四十七人ぶんの「ただいま」です。",
+      "id": "l1"
+     },
+     {
+      "actor": "log",
+      "text": "日誌の最後に、澪と二人で「全戸、帰宅」と書いた。",
+      "id": "l2"
+     }
+    ],
+    "pic": "coffee",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "end.seed": {
+    "id": "end.seed",
+    "title": "春の地図",
+    "ch": 7,
+    "route": "",
+    "lines": [
+     {
+      "actor": "me",
+      "text": "来年の春、新港の花壇でお会いしましょう。あなたの家の前で。",
+      "id": "l0"
+     },
+     {
+      "actor": "tamaki",
+      "text": "地図の表記を訂正しました。空き地から、旧市街へ。",
+      "id": "l1"
+     },
+     {
+      "actor": "ayano",
+      "text": "一緒に植えてくれる？　一軒ずつ、思い出を聞きながら。",
+      "id": "l2"
+     }
+    ],
+    "pic": "light",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "end.tape": {
+    "id": "end.tape",
+    "title": "朝の音",
+    "ch": 7,
+    "route": "",
+    "lines": [
+     {
+      "actor": "log",
+      "text": "戸を引く音。自転車のベル。パン屋のシャッター。七秒の沈黙のあと、船から笑い声が届いた。",
+      "id": "l0"
+     },
+     {
+      "actor": "noa",
+      "text": "これでちょうど一本、埋まった。あの街の次の朝だ。",
+      "id": "l1"
+     },
+     {
+      "actor": "mio",
+      "text": "今日の日付で、保存します。",
+      "id": "l2"
+     }
+    ],
+    "pic": "bay",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   },
+   "end.letter": {
+    "id": "end.letter",
+    "title": "うちの窓から",
+    "ch": 7,
+    "route": "",
+    "lines": [
+     {
+      "actor": "reika",
+      "text": "こちら、七番岬。……母さん、今日からは私が窓で待ってる。帰ってきて。",
+      "id": "l0"
+     },
+     {
+      "actor": "log",
+      "text": "七秒も待てずに、白帆の窓が光った。",
+      "id": "l1"
+     },
+     {
+      "actor": "reika",
+      "text": "日誌の最後の一行、貸してね。「今朝、私たちの家に、一つ窓が増えました」",
+      "id": "l2"
+     }
+    ],
+    "pic": "aster",
+    "zoom": 100,
+    "pan": 0,
+    "fx": "stars",
+    "motion": "push",
+    "out": [],
+    "pick": false,
+    "end": true
+   }
+  },
+  "chapters": [
+   {
+    "title": "最後の灯台",
+    "time": "04:38",
+    "place": "七番岬",
+    "x": -486,
+    "y": 245
+   },
+   {
+    "title": "七秒の遅れ",
+    "time": "04:43",
+    "place": "西水道",
+    "x": -318,
+    "y": 72
+   },
+   {
+    "title": "地図にない家",
+    "time": "04:47",
+    "place": "旧市街",
+    "x": -212,
+    "y": -159
+   },
+   {
+    "title": "海の上の窓",
+    "time": "04:52",
+    "place": "南桟橋",
+    "x": -36,
+    "y": 67
+   },
+   {
+    "title": "二人の当直",
+    "time": "04:56",
+    "place": "観測デッキ",
+    "x": 129,
+    "y": 237
+   },
+   {
+    "title": "白帆の帰港",
+    "time": "05:02",
+    "place": "潮見湾",
+    "x": 291,
+    "y": 63
+   },
+   {
+    "title": "こちら、故郷",
+    "time": "05:08",
+    "place": "東中継所",
+    "x": 435,
+    "y": -148
+   },
+   {
+    "title": "明け方の航路",
+    "time": "05:12",
+    "place": "新港",
+    "x": 557,
+    "y": -37
+   }
+  ]
+ }
+}
