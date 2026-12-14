@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060e19"><title>LENS　灯台の返事 ｜ ASTER Study 19</title><style>__CSS__</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" stroke="currentColor" fill="none"/><g fill="currentColor" id="iris"></g><path fill="#ffcd89" d="M-6 0 -1 -1 0 -7 1 -1 6 0 1 1 0 7 -1 1Z"/></svg><div><small>ASTER　/　19</small><h1>LENS</h1></div></div>
+ <div class="story"><b>灯台の返事</b><small>THE REPLY</small></div>
+ <nav aria-label="モード">
+ <button id="film" aria-pressed="true"><i data-icon="screen"></i>本編</button>
+ <button id="compare" aria-pressed="false" title="画面を左右に分けて比較（C）"><i data-icon="dual"></i>比較</button>
+ <button id="edit" aria-pressed="false"><i data-icon="tune"></i>撮影台本</button>
+ </nav>
+ <div class="actions"><button id="audio" aria-label="サウンド" aria-pressed="false" title="音声（M）"><i data-icon="mute"></i><span>OFF</span></button><button title="鑑賞モード（F）" id="cinema" aria-label="鑑賞モード"><i data-icon="full"></i></button></div>
+</header>
+<main>
+ <section id="viewer" aria-label="プレビュー">
+  <div class="rail left"><div><small>SHOT</small><strong id="shotNo">01</strong><b id="place"></b></div><i></i><small>ASTER　 /　 LENS</small></div>
+  <div class="frame">
+   <canvas id="final" width="1280" height="720" aria-label="演出版"></canvas>
+   <canvas id="base" width="1280" height="720" aria-label="素材版" hidden></canvas>
+   <div class="scope"><div id="bug"><i></i><span></span></div><small id="tag"></small></div>
+   <div id="divider" hidden><small>素材</small><small>演出版</small><div></div><input type="range" id="split" min="0" max="100" value="50" aria-label="比較の境界"></div>
+   <div id="theatre"><button id="tplay" aria-label="再生切り替え"></button><button id="tsub">字幕</button><button id="exit">戻る ×</button></div>
+   <div id="wait" role="status">L E N S　 /　 読み込み中</div>
+  </div>
+  <div class="rail right"><small>24 FPS　 /　 16:9</small><i></i><div><small>ZOOM</small><strong id="ratio"></strong><small id="render">2D</small></div></div>
+  <div id="mobileSub"></div>
+ </section>
+ <aside id="adjust" hidden>
+  <div class="row"><div><small id="editCut"></small><h2></h2></div><button id="close" aria-label="撮影台本を閉じる">×</button></div>
+  <p id="hint"></p>
+  <div id="tabs"><button id="from">始点</button><button id="to">終点</button></div>
+  <div id="bars"></div>
+  <label>カメラ補間<select id="curve"></select></label>
+  <label>切り替え<select id="transition"></select></label>
+  <div class="row"><button id="reset" title="このカットを初期値に戻す"><i data-icon="reset"></i>元に戻す</button><button id="audition"><i data-icon="play"></i>カット再生</button></div>
+  <div class="row io"><button id="import"><i data-icon="open"></i>読込</button><button id="export"><i data-icon="save"></i>台本を保存</button></div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+ </aside>
+ <section id="deck" aria-label="フィルムストリップ">
+  <div class="transport">
+   <button id="prev" aria-label="前のカット" title="前のカット"><i data-icon="prev"></i></button>
+   <button id="play" aria-label="再生"></button>
+   <button id="next" aria-label="次のカット" title="次のカット"><i data-icon="next"></i></button>
+   <div id="clock"><b>00:00:00</b><small>/　00:36:00</small></div>
+   <div id="now"><span></span><em></em></div>
+   <div class="tools">
+    <button id="sub" aria-label="字幕" title="字幕（S）" aria-pressed="true"><i data-icon="sub"></i></button>
+    <button id="loop" aria-label="ループ" title="全編ループ" aria-pressed="true"><i data-icon="loop"></i></button>
+    <select id="speed" aria-label="再生速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+   </div>
+  </div>
+  <div id="seek"><div id="meter"><i></i><b></b></div><input id="time" type="range" min="0" max="863" value="0" step="1" aria-label="再生フレーム"></div>
+  <div id="strip"></div>
+  <div class="meta"><div><small id="method"></small><small id="metric"></small></div><h3 id="takeName"></h3><p id="brief"></p></div>
+ </section>
+</main>
+<div role="status" id="toast"></div>
+<dialog id="confirm"><h3>撮影台本を読み込みますか？</h3><p>8カットすべての調整値を置き換えます。</p><div class="row"><button id="cancel">キャンセル</button><button id="replace">読み込む</button></div></dialog>
+<script>(()=>{'use strict';const media=__MEDIA__;
+__CODE__
+})();</script></body></html>
