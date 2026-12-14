@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。20作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。21作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -144,7 +144,17 @@
 
 [レビューする](https://wedgew00d.github.io/hud-motion-studies/17.5-review/) ・ [操作方法](17.5-review/) ・ [単体版 HTML](17.5-review/Review-v010.html) ・ [依頼書の見本](17.5-review/Review-v010-example.md)
 
+### 18　PERFORMANCE ／ ASTER 人物演技
+
+[![澪が同じ台詞を演じ分けるA/B比較](docs/performance.jpg)](18-performance/)
+
+**v0.1.0**　澪、礼華、セラの6テイクを比較。台詞と読みを編集し、視線、間、微笑み、話す速さをテイクごとに調整できます。
+
+[演技を試す](https://wedgew00d.github.io/hud-motion-studies/18-performance/) ・ [操作方法](18-performance/) ・ [単体版 HTML](18-performance/Performance-v010.html) ・ [映像](18-performance/Performance-v010.mp4) ・ [制作メモ](18-performance/NOTES.md)
+
 ## 試してみる
+
+- **PERFORMANCE**　澪の「A/B 比較」で3.1秒付近を止め、Bの「返事の間」を動かすと、目を戻す瞬間と口の動きが台詞に合わせて移ります。
 
 - **REVIEW**　[澪の分岐が変わる見本](https://wedgew00d.github.io/hud-motion-studies/17.5-review/?demo=1&impact=1) で「静けさ」を開き、親密度の条件を3から2に戻すと、読めなかった「打ち明け話」が復活します。
 
@@ -199,6 +209,8 @@ python3 17-director/build.py --site 17-director --file 17-director/Director-v010
 node --test 17-director/test/*.cjs
 python3 17.5-review/build.py --site 17.5-review --file 17.5-review/Review-v010.html
 node --test 17.5-review/test/*.cjs
+python3 18-performance/build.py --site 18-performance --file 18-performance/Performance-v010.html
+node --test 18-performance/test/*.cjs
 node --test 12-checkpoint/test/*.test.cjs 11-dialogue/test/*.test.cjs 10-harmonics/test/*.test.cjs 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
