@@ -22,15 +22,28 @@ function gotoPage(target){
 for(let b of $$('#mobile button'))b.onclick=()=>gotoPage(b.dataset.page);
 gotoPage('viewer');
 const root='https://wedgew00d.github.io/hud-motion-studies/';
-const srcRoot='https://github.com/wedgew00d/hud-motion-studies/blob/06f914b9ff1e72c3c752a8e55b6c429b298adfb8/';
+const srcRoot='https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/';
 for(let [i,cat] of ['すべてのカテゴリ',...categories].entries())$('category').add(new Option(cat,i-1));
+let latest=false;
+const additions=items.filter(f=>f.recent);
+function showNew(on){
+ latest=on;
+ $('category').value=-1;$('search').value='';fav=false;
+ list();$('results').scrollTop=0
+}
+bind('latest',()=>showNew(!latest));
+function newTour(){
+ showNew(true);s.compare=false;s.active=0;s.reel=null;startTour()
+}
+bind('newTour',newTour);
 function list(){
- const area=$('results'),a=Studio.find($('search').value,Number($('category').value),fav?s.liked:null);
+ const area=$('results'),a=Studio.find($('search').value,Number($('category').value),fav?s.liked:null).filter(f=>!latest||f.recent);
+ pressed($('latest'),latest);
  $('count').textContent=num(a.length);$('tiles').disabled=!a.length;$('tour').disabled=!a.length&&!s.reel;
  area.replaceChildren();pressed($('favOnly'),fav,'marked');
  if(!a.length){
    let d=make('div','empty');d.innerHTML=(fav&&!s.liked.length?'☆ でお気に入りに追加できます':'条件に合う演出はありません')+'<br><button>すべて表示</button>';
-   d.querySelector('button').onclick=()=>{fav=false;$('search').value='';$('category').value=-1;list()};area.append(d);return
+   d.querySelector('button').onclick=()=>showNew(false);area.append(d);return
  }
  for(let f of a){
   const b=make('button','entry');b.dataset.id=f.id;
@@ -57,7 +70,7 @@ function waveform(f){
  const w=4*Studio.length(s), vals=new Float32Array(w);
  for(const [i,start] of f.cues.entries()){
    const a=peaks[Archive.sample(f,i,current().route)];
-   for(let j=0;j<a.length && start*4+j<w;j++)vals[start*4+j]+=a[j]
+   for(let j=0;j<a.length && start*4+j<Math.min(w,4*f.frames);j++)vals[start*4+j]+=a[j]
  }
  const peak=Math.max(1,...vals);
  let d='';
@@ -72,11 +85,30 @@ function audioRow(){
  name.innerHTML=icon(s.muted?'mute':'sound')+(item().score?'原曲':'効果音');pressed(name,!s.muted);$('cueBand').classList.toggle('silent',s.muted)
 }
 const colors=['#79b9ff','#5bdcc5','#b09aff','#ffaf71'];
+function newTrack(f,opt,i){
+ if(f.id==='lens')return [
+  [0,864,[140,226,327,423,524,634,759]],[0,140,[54,67,80]],
+  [0,864,f.chapters.map(v=>v[2])],[0,864,Film.lines.map(v=>Math.round(v[0]*24))]
+ ][i];
+ if(f.takes){
+  const s=actingTiming[f.actor].takes[opt.take],tick=x=>Math.round(x*24);
+  if(i===1)return [0,f.frames,[s.start,s.focus,s.end,...s.blinks.map(a=>a[0])].map(tick)];
+  if(i===2)return [0,f.frames,[tick(s.start),tick(s.end)]]
+ }
+ return [0,f.frames,f.chapters.map(v=>v[i%2?2:0]).filter(v=>v>0)]
+}
+const actingTiming=Acting.defaults().map((d,i)=>Acting.pair(i,d));
 function tracks(){
  const f=item(),opt=current(),total=Studio.length(s);
  const steps=$('chapters');steps.hidden=!f.score;steps.replaceChildren();
  steps.style.gridTemplateColumns=f.score?'repeat('+f.chapters.length+',1fr)':'';
  const map=f.id==='theater';
+ $('takes').hidden=!f.takes;
+ if(f.takes)for(const [i,b] of $$('#takes .branches button').entries()){
+  b.textContent=f.takes[i];pressed(b,i===opt.take);b.onclick=()=>{opt.take=i;refresh()}
+ }
+ document.body.classList.toggle('latestClip',!!f.recent);
+ document.body.classList.toggle('cinema',f.id==='lens');
  $('route').hidden=$('danger').parentElement.hidden=!map;
  document.body.classList.toggle('theater',map);
  if(map)for(const [i,b] of $$('#route button').entries()){
@@ -102,7 +134,7 @@ function tracks(){
    name.title=title+' の表示切替';name.setAttribute('aria-label',name.title);
    const [start,end,keys]=map?[
     [412,864,[449,469,576,734,758]],[171,864,[219,281,389,648]],[0,864,[97,127,212,348,375,469,547,576,734,758]],[0,864,[122,229,353,470,576,667,774]]
-   ][i]:f.score?[
+   ][i]:f.recent?newTrack(f,opt,i):f.score?[
     [0,72,[18,36,54]],[0,216,[18,36,54,72,94]],[84,216,[100,122,129]],[0,216,[72,84,111,138]]
    ][i]:[0,f.frames,[[],[36,72,108],f.cues.slice(0,2),f.cues][i]];
    bar.innerHTML='<div class="band" style="left:'+start/total*100+'%;width:'+(end-start)/total*100+'%">'+keys.map(j=>'<i style="left:'+(j-start)/(end-start)*100+'%"></i>').join('')+'</div>';
@@ -137,9 +169,9 @@ function tones(){
 }
 function instructions(){
  const f=item(),n=f.files.length;
- const expensive=['split','listen','stratum','theater'].includes(f.id);
- $('implementation').innerHTML='<b>'+f.en+'</b><h3>仕組み</h3><p>'+f.idea+'</p><h3>別作品へ移すには</h3><p>'+f.tip+'</p><h3>描画の目安</h3><p>'+(expensive?'高  ／  '+({split:'投影する稜線の本数',listen:'点群の頂点数',stratum:'海図の解像度と投影方法',theater:'地形の解像度、建物の投影、ブルーム'})[f.id]:n>=3?'中  ／  複数画像の重なり':'低〜中  ／  画面解像度と加算描画')+'に依存。下の ms は描画命令の発行時間で、GPUの完了時間は含みません。</p>'+
- '<h3>コマ指定で再生</h3><pre><code></code></pre><p>書き出した HTML の起動後に使用できます。</p><h3>参照元  ／  STUDY '+f.study+'</h3><a href="'+srcRoot+f.folder+'/src/'+f.src+'.js" target="_blank" rel="noopener"><code>src/'+f.src+'.js</code>'+icon('external')+'</a><p>'+(f.id==='theater'?'Study 04 の36秒版。6つの見出しで各段階に移動。24秒からの中継先は調整で切替。WebGL 2 が使えない場合は収録した地形映像を使用。発光量や立体都市などを変更すると簡易描画に移ります。':f.score?'Study 05 の TYPE 版を原曲と同じ9秒で収録。単語名を押すとその字が揃ったコマに移動します。':'この版は演出を6秒に再構成しています。')+'</p>';
+ const expensive=['split','listen','stratum','theater','lens'].includes(f.id);
+ $('implementation').innerHTML='<b>'+f.en+'</b><h3>仕組み</h3><p>'+f.idea+'</p><h3>別作品へ移すには</h3><p>'+f.tip+'</p><h3>描画の目安</h3><p>'+(expensive?'高  ／  '+({split:'投影する稜線の本数',listen:'点群の頂点数',stratum:'海図の解像度と投影方法',lens:'ピントの合成と港湾地形の描画',theater:'地形の解像度、建物の投影、ブルーム'})[f.id]:n>=3?'中  ／  複数画像の重なり':'低〜中  ／  画面解像度と加算描画')+'に依存。下の ms は描画命令の発行時間で、GPUの完了時間は含みません。</p>'+
+ '<h3>コマ指定で再生</h3><pre><code></code></pre><p>書き出した HTML の起動後に使用できます。</p><h3>参照元  ／  STUDY '+f.study+'</h3><a href="'+srcRoot+f.folder+'/src/'+f.src+'.js" target="_blank" rel="noopener"><code>src/'+f.src+'.js</code>'+icon('external')+'</a><p>'+(f.id==='theater'?'Study 04 の36秒版。6つの見出しで各段階に移動。24秒からの中継先は調整で切替。WebGL 2 が使えない場合は収録した地形映像を使用。発光量や立体都市などを変更すると簡易描画に移ります。':f.id==='lens'?'原作の36秒を収録。WebGL 2 が使えない環境では地形を簡易描画。':f.takes?'原作の演技データを使用。BGMは共通で、台詞の音声はありません。':f.recent?'原作の一場面を8秒に再構成。画面内の操作は演出です。':f.score?'Study 05 の TYPE 版を原曲と同じ9秒で収録。単語名を押すとその字が揃ったコマに移動します。':'この版は演出を6秒に再構成しています。')+'</p>';
  $('implementation').querySelector('pre code').textContent='MotionClip.seek('+Studio.local(s)+')';
 }
 function tab(on){
@@ -153,16 +185,27 @@ bind('rec',()=>{if(pref()){s.pair[s.active]=Studio.copy(pref());refresh();ping('
 function refresh(){
  quiet();Studio.bound(s);
  const f=item();
- $('title').textContent=f.en;$('source').textContent=(s.compare?(s.active?'B   /   ':'A   /   '):'')+'STUDY '+f.study+'   /   '+(f.id==='theater'?'BLUE HOUR':f.score?'TYPE   ·   80 BPM':f.title);
+ $('title').textContent=f.en;$('source').textContent=(s.compare?(s.active?'B   /   ':'A   /   '):'')+'STUDY '+f.study+'   /   '+(f.id==='theater'?'BLUE HOUR':f.id==='type'?'TYPE   ·   80 BPM':f.takes?f.takes[current().take]:f.title);
  $('ref').textContent='STUDY '+f.study;$('game').href=root+f.folder+'/';
  document.body.classList.toggle('pair',s.compare);pressed($('compare'),s.compare,'active');
  for(let [i,v] of views.entries()){
-  v.classList.toggle('sel',i===s.active);$('addr'+i).textContent=(i?'B   /   ':'A   /   ')+byId[s.pair[i].id].en
+  v.classList.toggle('sel',i===s.active);$('addr'+i).textContent=(i?'B   /   ':'A   /   ')+byId[s.pair[i].id].en+(byId[s.pair[i].id].takes?'  ·  '+byId[s.pair[i].id].takes[s.pair[i].take]:'')
  }
  selected();tones();tracks();knobs.forEach(([k])=>{if(k in current())updateKnob(k)});$('rec').disabled=!pref();if(more)instructions();cache='';perf=0;
  $('perf').textContent='— ms';buttons();clock()
 }
 function compare(){Studio.toggle(s);refresh();if(s.compare)ping('B を編集中。映像を押して編集先を切り替えられます')}
+function paired(id){
+ const f=byId[id];
+ s.reel=null;s.active=0;s.compare=false;
+ const ref=Studio.preset(id);
+ if(f.takes)ref.take=0;
+ s.pair[0]=ref;s.compared=false;Studio.toggle(s)
+}
+bind('actingCompare',()=>{
+ const opt=Studio.copy(current());s.reel=null;s.compare=true;s.active=1;s.compared=true;
+ s.pair=[{...Studio.copy(opt),take:0},{...opt,take:1}];refresh()
+});
 bind('compare',compare);
 bind('swap',()=>{s.pair.reverse();refresh()});
 bind('clone',()=>{s.pair[1]=Studio.copy(A());s.active=1;refresh();ping('A の設定を B に複製しました')});
@@ -230,7 +273,7 @@ function warmMap(run){
 const scores=new Map();
 let activeScore;
 function music(play,frame,speed){
- if(!play||!item().score||waiting){activeScore?.(false);return}
+ if(!play||!item().score||waiting||frame>=item().frames){activeScore?.(false);return}
  const name=Archive.sample(item(),0,current().route);
  if(!scores.has(name))scores.set(name,makeScore(media.audio[name],()=>{s.muted=true;buttons();ping('原曲を再生するには音声をオンにしてください')}));
  const next=scores.get(name);
@@ -265,7 +308,7 @@ function gallery(){
 bind('tiles',gallery);
 function guide(){
  panel('操作ガイド');
- box.innerHTML='<p>17作品26本を24fpsで収録。STRATEGIC THEATERは36秒、FIRST CONTACTのTYPEは9秒、他は6秒。長さが違う場合は短い側の最終コマを保持します。演出を切り替えても、停止中と比較中は同じコマに留まります。音は編集中の側から鳴ります。</p>'+
+ box.innerHTML='<p>22作品36本を24fpsで収録。「新着 10本」でStudy 17〜20を絞り込み、隣の▶で連続再生。PERFORMANCEの調整では2テイクを並べられます。長さが違う場合は短い側の最終コマを保持します。演出を切り替えても、停止中と比較中は同じコマに留まります。音は編集中の側から鳴ります。</p>'+
  [['再生・一時停止','Space'],['先頭から再生','R'],['1コマ送り・戻し','←  →'],['12コマ移動','Shift + ← →'],['A/B 比較','B'],['拡大表示','F'],['ループ ／ 音声','L ／ M'],['タイル一覧','G'],['検索','/'],['閉じる','Esc']].map(a=>'<div class="short">'+a[0]+'<kbd>'+a[1]+'</kbd></div>').join('')+
  '<p>連続再生は選択中の検索条件で先頭から1周。途中で演出を選ぶと解除します。比較中はプレビューを押して編集先を選択。AをBに複製して色やレイヤーを変えると違いを確認できます。保存はこのブラウザ内で演出ごとに1件です。</p><p>タイムライン上をドラッグして移動。左の目で表示を切り替えます。STRATEGIC THEATERでは「磁気嵐」や「港湾」で途中のコマを確認できます。西埠頭・東中継局の切り替えは「調整」から。TYPEでは単語を押して着地を確認できます。ほかの演出では緑のひし形は1.5秒ごとの目印、紫は最初の2音、橙は全効果音の開始点です。最下段は等速時のピーク波形です。</p>'
 }
@@ -321,7 +364,7 @@ async function clipDoc(opt){
  const f=byId[opt.id],images={},audio={};
  await Promise.all([...f.files.map(async k=>images[k]=await inline(media.art[k])),...Array.from(new Set(f.cues.map((_,i)=>Archive.sample(f,i,opt.route)))).map(async k=>audio[k]=await inline(media.audio[k]))]);
  const core=$('engine').textContent
- .replace(/\/\* STRATEGIC THEATER   04[\s\S]*?(?=\/\/ Single deterministic time input)/,opt.id==='theater'?'$&':'')
+ .replace(/\/\* STRATEGIC THEATER   04[\s\S]*?(?=\/\/ Single deterministic time input)/,['theater','lens'].includes(opt.id)?'$&':'')
  .replace(/const AT12=.*?;\n/,opt.id==='split'?'$&':'const AT12=[];\n');
  const plates=f.id==='theater'?await inline(typeof media.video.plates==='string'?media.video.plates:await plateURL()):undefined;
  const config=JSON.stringify({id:opt.id,style:opt,images,audio,plates});
@@ -365,7 +408,14 @@ function surface(w,h){const c=make('canvas');c.width=w;c.height=h;return c}
 // Decode the large chart fields only for this title. Pause the timeline during
 // loading, including automatic reel transitions. A different selection stays usable.
 const pending=new Map(),failed=new Set();
-let waiting=false;
+let waiting=false,prefetchId;
+function warmNext(){
+ const next=s.reel?.ids[s.reel.index+1];
+ if(!next||next===prefetchId||!s.playing||s.frame<24||document.hidden)return;
+ // Give the active cut priority, then prepare just the next clip during playback.
+ prefetchId=next;
+ for(const k of byId[next].files)fetchImage(k)
+}
 function fetchImage(k){
  if(art[k]||pending.has(k)||failed.has(k))return;
  const a=new Image();a.src=media.art[k];
@@ -383,7 +433,7 @@ function ready(){
  if(!waiting){waiting=true;quiet();$('exp').disabled=true;$('loading').hidden=false}
  for(const k of missing)fetchImage(k);
  const error=missing.some(k=>failed.has(k));
- const msg=error?'読み込みに失敗しました。押して再試行':files.includes('planet')?'地形・通信データを読み込み中':'読み込み中';
+ const msg=error?'読み込みに失敗しました。押して再試行':(files.includes('planet')||files.includes('lens-planet'))?'地形・通信データを読み込み中':'読み込み中';
  if($('loadmsg').textContent!==msg)$('loadmsg').textContent=msg;
  $('loadmsg').style.cursor=error?'pointer':'default';
  document.querySelector('.meter i').style.width=(100-100*missing.length/files.length)+'%';
@@ -405,6 +455,7 @@ function render(now){
   clock()
  }
  if(!ready()){raf=requestAnimationFrame(render);return}
+ if(visible&&s.reel&&!dialog.open)warmNext()
  music(visible&&s.playing&&!dialog.open&&!document.hidden&&item().score&&!s.muted,s.frame,s.speed);
  const key=n+'|'+s.compare+'|'+s.active+'|'+big+'|'+s.playing+'|'+dialog.open;
  if(visible&&cache!==key){
@@ -412,7 +463,10 @@ function render(now){
   for(let i=0;i<1+Number(s.compare);i++){
    const cv=canvases[i],v=s.pair[i];
    // 94 + 100n px strip boundaries must be on whole device pixels at default zoom.
-   const size=v.id==='type'?(s.compare?800:1600):big&&!s.compare?1600:s.compare?896:1280;
+   const target=v.id==='type'?(s.compare?800:1600):big&&!s.compare?1600:s.compare?896:1280;
+   // A phone can show less than half of the desktop canvas. Keep export resolution independent.
+   const size=byId[v.id].recent&&!big&&window.innerWidth<=1000
+    ?Math.min(target,Math.max(640,Math.ceil(cv.clientWidth*Math.min(2,devicePixelRatio||1)/16)*16)):target;
    if(cv.width!==size){cv.width=size;cv.height=size*9/16}
    const run=maps[i];run.play=s.playing&&!dialog.open&&n<byId[v.id].frames;run.speed=s.speed;
    const q=performance.now();scopes[i](byId[v.id],Studio.local(s,i),v.id==='theater'?{...v,run}:v);const ms=performance.now()-q;
@@ -427,9 +481,21 @@ function render(now){
 document.addEventListener('visibilitychange',()=>{if(!loaded)return;cancelAnimationFrame(raf);quiet();if(!document.hidden){last=performance.now();raf=requestAnimationFrame(render)}});
 function openLink(){
  const q=new URLSearchParams(location.search),id=location.hash.slice(1)||q.get('clip');
+ if(!location.hash&&q.get('set')==='20'){
+  latest=true;s.compare=false;s.active=0;
+  if(!id){
+   if(q.get('play')==='1'&&s.playing)Studio.sequence(s,additions.map(f=>f.id));
+   else{Studio.choose(s,'cast');s.frame=s.playing?0:byId.cast.still}
+   return
+  }
+ }
  if(!Object.hasOwn(byId,id))return;
+ if(latest&&!byId[id].recent)showNew(false);
  s.reel=null;s.compare=false;s.active=0;Studio.choose(s,id);
- s.frame=s.playing?0:(id==='theater'?274:id==='type'?146:50);
+ s.frame=s.playing?0:(id==='theater'?274:id==='type'?146:byId[id].still??50);
+ if(!location.hash&&byId[id].recent&&q.get('compare')===(byId[id].takes?'take':id==='lens'?'focus':'layer')){
+  paired(id);Studio.seek(s,id==='lens'?50:byId[id].still)
+ }
  if(!location.hash&&id==='theater'&&q.get('compare')==='storm'){
   // Independent reference pair. Never overwrite the user's stored look.
   s.pair[0]=Studio.preset(id);s.compared=false;Studio.toggle(s);
@@ -438,9 +504,10 @@ function openLink(){
  gotoPage('viewer');last=performance.now();
 }
 window.addEventListener('hashchange',()=>{openLink();refresh()});
+window.addEventListener('resize',()=>{cache=''})
 async function offlineCopy(){
  panel('オフライン版');
- box.innerHTML='<p>全26本を収録した単体HTMLを作成します。約68 MBの空き容量が必要です。</p><button class="hotkey">HTMLを保存</button>';
+ box.innerHTML='<p>全36本を収録した単体HTMLを作成します。約85 MBの空き容量が必要です。</p><button class="hotkey">HTMLを保存</button>';
  const start=box.querySelector('button');
  start.onclick=async()=>{
   start.disabled=true;start.textContent='素材をまとめています…';
@@ -450,12 +517,14 @@ async function offlineCopy(){
    for(const group of Object.values(copy))await Promise.all(Object.keys(group).map(async k=>group[k]=await inline(group[k])));
    const data=src.replace(/<script>const media=.*?;\n/,()=>'<script>const media='+JSON.stringify(copy)+';\n');
    if(data===src)throw Error('media');
-   download(data,'text/html;charset=utf-8','Motion-Archive-v012.html');dialog.close()
+   download(data,'text/html;charset=utf-8','Motion-Archive-v020.html');dialog.close()
   }catch{start.disabled=false;start.textContent='もう一度試す';ping('配信ページから開いてください')}
  }
 }
 if(location.search.includes('offline=1'))offlineCopy();
-openLink();list();refresh();tab(false);$('exp').disabled=true;
+openLink();list();refresh();tab(false);
+if(location.hash||location.search.includes('clip=')||latest)document.querySelector('#results .sel')?.scrollIntoView({block:'nearest'});
+$('exp').disabled=true;
 try{
  if(item().id==='theater')warmMap(maps[0]);
  for(const k of item().files)fetchImage(k);

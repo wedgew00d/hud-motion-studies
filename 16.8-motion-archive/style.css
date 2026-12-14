@@ -160,3 +160,27 @@ dialog.gallery{width:min(1570px,96%);padding:0 clamp(12px,1.5vw,25px) 16px;backg
 .theater #danger{--bright:#ff538a}
 .theater #dangerText{color:#ff91af}
 @media(max-width:560px){.theater #chapters button{font-size:12px;letter-spacing:0;padding:0}.theater h1{font-size:clamp(15px,4.7vw,24px)}.theater .text small{letter-spacing:0}}
+/* New studies sit alongside the category and favourite filters. */
+.newset{grid-column:1/-1;display:flex;align-items:stretch;gap:5px;margin-top:9px}
+.newset button,.trial{min-height:36px;border:1px solid #504036;background:#241f20;border-radius:5px;color:#ffb686;font-weight:600;font-size:13px}
+.newset button:hover,.trial:hover,#latest[aria-pressed=true]{border-color:#ff9955;color:#fff1dd;background:#462d20}
+#latest{justify-content:space-between;flex:1;padding:0 11px}#latest small{font:11px var(--mono);letter-spacing:.3px}
+#newTour{width:39px}
+#takes{margin-top:12px}#takes .caption{margin:0 0 8px}
+.trial{width:100%;margin-top:7px}
+.latestClip #chapters button{font-family:inherit;font-size:13px;letter-spacing:.4px;padding:0 2px}
+.cinema #chapters button:nth-child(3){color:#ff8cae}
+.latestClip .shot h1{font-size:clamp(21px,2.5vw,39px)}
+@media(max-width:1000px){.newset{margin:0}.latestClip .shot h1{font-size:clamp(18px,4.8vw,28px)}}
+@media(max-width:590px){.latestClip #chapters button{font-size:12px;letter-spacing:0;padding:0}.cinema #chapters button{font-size:11px}.latestClip .text small{letter-spacing:0}.latestClip .entry small{font-size:10px}}
+/* A grid row must reserve the full thumbnail height before the JPG decodes. */
+@media(max-width:1000px){
+ #results .entry{min-height:calc(clamp(94px,31vw,140px)*.5625 + 20px)}
+ #results .entry img{width:clamp(94px,31vw,140px);aspect-ratio:16/9}
+}
+@media(min-width:561px) and (max-width:1000px) and (max-height:540px) and (orientation:landscape){
+ body.pair:not(.big)[data-page="viewer"] #screens{flex-direction:row;padding:3px 0 44px;height:auto}
+ body.pair:not(.big)[data-page="viewer"] .view{flex:none;width:min(calc(50% - 3px),max(300px,calc(97dvh - 88px)));height:auto}
+ body.pair:not(.big)[data-page="viewer"] .preview{height:auto;min-height:0;max-height:none;aspect-ratio:auto}
+ body.pair:not(.big)[data-page="viewer"] .shot{min-height:52px}
+}

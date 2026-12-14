@@ -1,5 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-name" content="MOTION ARCHIVE v0.2.0">
 <meta name="theme-color" content="#10131a"><title>MOTION ARCHIVE  /  HUD MOTION STUDIES 16.8</title>
 <style id="fonts">__FONTS__</style>
 <style>__STYLE__</style>
@@ -21,6 +22,7 @@
    <label class="sr" for="search">演出を検索</label>
    <div class="field"><i data-icon="search"></i><input id="search" type="search" placeholder="演出名・作品名で検索" spellcheck="false" autocomplete="off"><kbd>/</kbd></div>
    <label class="dropdown"><i data-icon="filter"></i><select id="category" aria-label="カテゴリ"></select><i data-icon="down"></i></label>
+   <div class="newset"><button id="latest" aria-pressed="false">新着 10本 <small>STUDY 17–20</small></button><button id="newTour" aria-label="新着10本を連続再生" title="新着10本を連続再生">▶</button></div>
   </div>
   <div id="results"></div>
  </aside>
@@ -63,6 +65,10 @@
   <div class="scroll">
    <section id="tuning">
     <div class="group"><div class="caption"><b>レイヤー</b><button id="reset" title="初期設定に戻す"><i data-icon="reset"></i>リセット</button></div><div id="switches"></div>
+     <div id="takes" hidden><div class="caption"><b>演技テイク</b></div>
+      <div class="branches"><button></button><button></button></div>
+      <button class="trial" id="actingCompare">2テイクを並べる</button>
+     </div>
      <div id="route" hidden><div class="caption"><b>24秒からの中継先</b></div>
       <div class="branches"><button>西埠頭</button><button>東中継局</button></div>
      </div></div>

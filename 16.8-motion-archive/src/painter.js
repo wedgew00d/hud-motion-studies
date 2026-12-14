@@ -455,14 +455,17 @@ function Painter(canvas,art,makeSurface){
   if(!bell&&fx)line(124+1352*u,199,124+1352*u,695,white,3);
   if(ink){mid(bell?'ARRIVAL':'RELAY TONE',800,bell?445:178,bell?136:67,white,bar,12);scope('SOUND   /   '+num(f.cues.length)+' CUES','24 FPS')}
  }
- let contact,theater;
+ let contact,theater,later;
  const scenes={theater:opt=>{theater??=TheaterClip(c,art,makeSurface);theater(p,opt)},type:opt=>{contact??=FirstContact(c,art.first,makeSurface);contact(p,opt)},link,stratum:map,split:tech,listen:tech,echo:radar,orbit:stellar,stars:stellar,shutter:typography,return:typography,call:cards,select:cards,film:stills,wipe:stills,cut:stills,pause:adv,save:adv,sub:adv,path:route,head:optic,flare:optic,noise:optic,focus:optic,beat:sound,bell:sound};
  return (item,frameNo,prefs)=>{
   f=item;id=f.id;p=K(floor(frameNo),0,item.frames-1);t=p/24;u=p/item.frames;
   [base,fx,ink,lit]=prefs.layers;C=Archive.palette[prefs.color];glow=prefs.glow/100;
   zoom=prefs.zoom/100;rand=rng(4091+p);
   c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);rect(0,0,W,H,'#030815');
-  at(800,450,()=>{c.translate(-800,-450);scenes[id](prefs)},0,zoom);
+  at(800,450,()=>{c.translate(-800,-450);if(f.recent){
+    later??=Collection(c,art,makeSurface,{rect,frame,txt,mid,cover,line,path,save,alpha,at,arc,grad,crop,clip,box,flare,grid,plus});
+    later(f,p,prefs)
+   }else scenes[id](prefs)},0,zoom);
   if(prefs.scan){alpha(prefs.scan/100,()=>{for(let y=0;y<H;y+=5)rect(0,y,W,1.55,'#030617')})}
  }
 }

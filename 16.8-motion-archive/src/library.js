@@ -45,6 +45,54 @@ const items=rows.map(([id,en,name,i,cat,tone,src,files,idea,tip,fx,label,light,s
 const longZoom=items.pop();
 items.splice(2,0,items.pop());
 items.splice(1,0,longZoom);
+// Later entries are appended, so Study 01–16.5 IDs, cue offsets and order stay stable.
+sources.push('17-director','17.5-review','18-performance','19-lens','20-core');
+function register(id,en,name,source,cat,tone,src,images,tracks,chapters,still,idea,tip,extra={}){
+ const folder=sources[source-1],study=folder.split('-')[0],title=folder==='20-core'?'ASTER CORE':folder.slice(study.length+1).toUpperCase().replaceAll('-',' ');
+ const f={id,en,name,study,title,folder,src,cat,tone,files:images.split(' '),tracks,chapters,still,idea,tip,
+  recent:true,frames:192,sound:'suite-home',cues:[0],score:true,...extra};
+ f.tags=[name,en,study,title,title.replaceAll(' ',''),folder,categories[cat],idea,tip,id,...tracks,...chapters.map(k=>k[1]),'新着 追加',...f.takes||[]].join(' ').toLowerCase();
+ items.push(f)
+}
+register('director','DIRECTOR','分岐をたどる',18,7,0,'app','mio deck',['背景','分岐線','場面カード','試遊窓'],
+ [[0,'起点',26],[35,'選択',61],[73,'合流',99],[114,'試遊',150]],145,
+ '澪の「預かりもの」を起点に、選んだ枝だけを発光させ、合流先の消灯までを追います。',
+ 'ノードの位置と辺の進捗を別々に持ち、合流時はひとつの到着点に揃えます。',{omit:1});
+register('review','REVIEW','台詞の差分と間',19,7,2,'desk','mio',['スチル','比較境界','原稿・現在稿','修正メモ'],
+ [[0,'原稿',29],[44,'変更',88],[98,'一拍',116],[126,'メモ',155]],153,
+ '見本の台詞を左右に並べ、境界と差分の色で変更位置を示します。現在稿の「もう少し」の前で一拍置きます。',
+ '変更のある語句とメモを同じ場面IDに結び、静止コマでも修正意図が読めるようにします。',{omit:3});
+register('impact','IMPACT','条件変更の波及',19,7,2,'review','deck mio',['観測窓','経路','分岐条件','到達判定'],
+ [[0,'履歴',24],[40,'条件 2',66],[85,'条件 3',105],[125,'迂回',160]],155,
+ '「片耳を借りる」「二人の笑い声」で親密度は2。条件を2から3に変えると「打ち明け話」から「短い沈黙」に変わります。',
+ '見本の回答履歴を固定したまま、元の経路を破線、現在の経路を実線で並べます。',{omit:1});
+for(const [actor,key,name,tone,bg,takes,detail] of [
+ [0,'mio','澪',0,'deck',['応答','照れ'],'目を伏せてから「ちゃんと」で目線を戻す'],
+ [1,'reika','礼華',2,'lounge',['威厳','素顔'],'目を閉じ、肩の力を抜いて距離を詰める'],
+ [2,'sera','セラ',1,'hangar',['自信','約束'],'笑いかけてためらった後、相手をまっすぐ見て言い切る']
+])register('act-'+key,'PERFORMANCE',name+'の演じ分け',20,6,tone,'score',bg+' '+key+'P '+key+'-smile',
+ ['背景','表情・視線','台詞','光・軌道'],[[0,'呼掛け',10],[20,'間',37],[54,'返事',73],[100,'余韻',126]],73,
+ '同じ返事を2テイクで収録。'+detail+'演技を、返答までの時間と一緒に比較します。',
+ '調整で「'+takes[0]+'」「'+takes[1]+'」を切り替えます。目・口・姿勢と文字送りに同じ時刻を渡します。',{actor,takes,take:1});
+register('lens','LENS','灯台の返事・全8カット',21,8,0,'lens',
+ 'deck light hangar mio bay lens-planet lens-region lens-local mioP reikaP seraP mio-smile reika-smile sera-smile',
+ ['画角・移動','ピント送り','HUD・文字','会話字幕'],
+ [[0,'観測窓',50],[140,'全球',197],[226,'磁気嵐',270],[327,'港湾',389],[423,'信号灯',467],[524,'合図',573],[634,'片耳',706],[759,'返事',810]],60,
+ '礼華から澪へ焦点を送り、全球から街区まで降下。港の光点を実景の灯台に重ね、最後にイヤホンを見せます。',
+ 'A/Bで冒頭の焦点移動を比較。原作の撮影台本を再生し、地形はSTRATEGIC THEATERの描画器を共用します。',
+ {frames:864,sound:'lens',omit:1});
+register('titles','TWIN TITLES','二つのタイトル',22,1,0,'lens','aster light space',
+ ['表紙','軌道・粒子','題字','選択メニュー'],[[0,'星空',35],[48,'星を返す夜',67],[88,'切替',96],[106,'最後の灯台',155]],61,
+ 'ASTER CORE の二つの表紙を対にして、青白い星から灯台の暖色へ移ります。一文字ずつ文字の位置を揃えます。',
+ '表紙の注視点と文字の出現時刻を別に持ち、長さの違う作品名にも同じメニューを使います。',{omit:1});
+register('cast','CAST SELECT','六人の選択',22,4,0,'app','aster mio reika sera guests',
+ ['背景','六人の短冊','人物名','選択光'],[[0,'展開',19],[33,'礼華',47],[70,'セラ',88],[109,'澪',144]],143,
+ '縦長のカードを順に開き、礼華、セラ、澪へ光を渡します。視線の高さは元絵の瞳の座標で合わせます。',
+ '横長CG用の縮小画像と縦長の人物用クロップを分けます。実装先はASTER COREの人物選択。',{omit:3});
+register('memory','RECOLLECTION','返事を含む回想',22,5,1,'core','mio coffee deck',
+ ['原画','記録の帯','返事・台詞','切替光'],[[0,'記録',28],[44,'片耳',67],[96,'選択',107],[132,'結末',161]],151,
+ '澪との履歴をフィルムのように開き、「おはようを録ろう」から結末「朝の試験放送」に接続します。',
+ '選択履歴から再生専用の台詞列を作ります。ここでは固定の見本を描画し、本編の記録には触れません。',{omit:1,sound:'suite-table'});
 items.forEach((f,i)=>f.idx=i);
 const sample=(f,i,route=0)=>f.id==='theater'&&route?'east':i===0?f.sound:['hover','choose','enter','home','turn','choose','hover'][i-1];
 return {sample,items,categories,palette,sources,byId:Object.fromEntries(items.map(f=>[f.id,f])),frames:144,fps:24}

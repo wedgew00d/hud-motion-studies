@@ -4,14 +4,14 @@ const {execFileSync:exec}=require('node:child_process'),sha=buf=>require('node:c
 const {Studio:S,Archive:A,load,createCanvas,Painter}=require('../tools/render.cjs');
 const read=p=>fs.readFileSync(p,'utf8');
 test('every Study, category, audio cue and input is indexed',()=>{
- a.equal(new Set(A.items.map(f=>f.id)).size,26);
- a.equal(new Set(A.items.map(f=>f.study)).size,17);
+ a.equal(new Set(A.items.map(f=>f.id)).size,36);
+ a.equal(new Set(A.items.map(f=>f.study)).size,22);
  a.equal(new Set(A.items.map(f=>f.cat)).size,10);
  const peaks=Function(read('src/peaks.js')+'\nreturn peaks')();
  for(const f of A.items){
   a.equal(f.tracks.length,4);a.ok(f.tip&&f.idea);
   a.ok(fs.existsSync('thumb/'+f.id+'.jpg'));
-  const root=process.env.STUDIES||'../repo';
+  const root=process.env.STUDIES||'..';
   if(fs.existsSync(root+'/01-pelagic'))a.ok(fs.existsSync(root+'/'+f.folder+'/src/'+f.src+'.js'),f.id);
   for(const [i,c] of f.cues.entries()){
     a.ok(c>(f.cues[i-1]??-1)&&c<f.frames);
@@ -43,10 +43,46 @@ test('A/B selections, copy, persistence, untrusted presets',()=>{
  a.throws(()=>S.unpack({format:'motion-archive/1',effect:{id:'__proto__'}}));
  a.throws(()=>S.unpack({}));a.equal(S.unpack({format:'motion-archive/1',effect:{id:'link',scan:900}}).scan,85)
 });
+test('offline build and every independent HTML export compile and carry matching art, audio, geometry and settings',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archive-'));
+ try{
+  const file=path.join(dir,'out.html');
+  exec('python3',['build.py','--file',file]);
+  const {html,clip}=require('../tools/clip.cjs').openArchive(file,A);
+  for(const [_,js] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(js);
+  for(const f of A.items){
+   const style=S.preset(f.id,{scan:34,color:2}),doc=await clip(style);
+   const script=doc.split('<script>')[1].split('</script>')[0];
+   // Parse the large base64 payload as JSON once. Compile the player without a second copy.
+   const start=script.indexOf('\nconst config='),end=script.indexOf(';(function standalone',start);
+   a.ok(start>0&&end>start);new vm.Script(script.slice(0,start)+'\nconst config={}' +script.slice(end));
+   const config=JSON.parse(script.slice(start+'\nconst config='.length,end));
+   a.deepEqual(style,config.style);a.equal(Object.keys(config.images).length,f.files.length);
+   a.ok(f.files.every(k=>config.images[k].startsWith('data:image/')));
+   a.ok(config.audio[f.sound].startsWith('data:audio/'));
+   a.equal(!!config.plates,f.id==='theater');
+   if(f.id==='theater')a.ok(config.plates.startsWith('data:video/mp4;base64,'));
+   a.equal(script.includes('const TheaterClip='),['theater','lens'].includes(f.id));
+   if(f.recent){
+    const {Path2D,loadImage}=require('@napi-rs/canvas');
+    const out=Function('Path2D',script.split('\nconst config=')[0]+'\nreturn {Painter,Archive}')(Path2D);
+    const art={};
+    for(const [id,url] of Object.entries(config.images))art[id]=await loadImage(Buffer.from(url.split(',')[1],'base64'));
+    const cv=createCanvas(320,180),paint=out.Painter(cv,art,createCanvas);
+    for(const frame of f.id==='lens'?[50,150,389,642,810]:[f.still]){
+      paint(out.Archive.byId[f.id],frame,config.style);
+      a.ok(cv.toBuffer('image/png').length>3500,f.id+' export at '+frame)
+    }
+   }
+   a.ok(doc.includes('max="'+(f.frames-1)+'"'));a.equal(script.includes('const AT12=[['),f.id==='split');a.ok(doc.includes('window.MotionClip='));
+  }
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+})
+
 test('repeatable rendering with only the assets declared by each clip',async()=>{
- const art=await load();
  for(const f of A.items){
-  const img=createCanvas(320,180),render=Painter(img,Object.fromEntries(f.files.map(k=>[k,art[k]])),createCanvas),opt=S.preset(f.id);
+  const art=await load(new Set(f.files));
+  const img=createCanvas(320,180),render=Painter(img,art,createCanvas),opt=S.preset(f.id);
   const frame=(n,profile=opt)=>{render(f,n,profile);return sha(img.toBuffer('image/png'))};
   const hashes=[0,14,55,103,143].map(n=>frame(n));
   a.ok(new Set(hashes).size>=2,f.id+' has motion');
@@ -55,29 +91,6 @@ test('repeatable rendering with only the assets declared by each clip',async()=>
   await new Promise(ok=>setImmediate(ok))
  }
 });
-test('offline build and every independent HTML export compile and carry matching art, audio, geometry and settings',async()=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archive-'));
- try{
-  const file=path.join(dir,'out.html');
-  exec('python3',['build.py','--file',file]);const html=read(file),app=read('src/app.js');
-  const media=JSON.parse(html.split('<script>const media=')[1].split(';\n')[0]);
-  const get=id=>({textContent:html.split('id="'+id+'">')[1].split('</')[0]});
-  const clip=Function('media','$','byId','Archive',app.slice(app.indexOf('async function inline'),app.indexOf('function exportMenu'))+'\nreturn clipDoc')(media,get,A.byId,A);
-  for(const [_,js] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(js);
-  for(const f of A.items){
-   const style=S.preset(f.id,{scan:34,color:2}),doc=await clip(style);
-   const script=doc.split('<script>')[1].split('</script>')[0];new vm.Script(script);
-   const config=JSON.parse(script.split('\nconst config=')[1].split(';(function standalone')[0]);
-   a.deepEqual(style,config.style);a.equal(Object.keys(config.images).length,f.files.length);
-   a.ok(f.files.every(k=>config.images[k].startsWith('data:image/')));
-   a.ok(config.audio[f.sound].startsWith('data:audio/'));
-   a.equal(!!config.plates,f.id==='theater');
-   if(f.id==='theater')a.ok(config.plates.startsWith('data:video/mp4;base64,'));
-   a.equal(script.includes('const TheaterClip='),f.id==='theater');
-   a.ok(doc.includes('max="'+(f.frames-1)+'"'));a.equal(script.includes('const AT12=[['),f.id==='split');a.ok(doc.includes('window.MotionClip='));
-  }
- }finally{fs.rmSync(dir,{recursive:true,force:true})}
-})
 test('a filtered reel runs once, keeps fractional time and stops for A/B',()=>{
  const s=S.start();S.sequence(s,S.find('MERIDIAN').map(f=>f.id));a.equal(s.frame,0);
  a.equal(s.pair[0].id,'split');S.tick(s,6.125);a.equal(s.pair[0].id,'head');a.equal(s.frame,3);
@@ -86,7 +99,7 @@ test('a filtered reel runs once, keeps fractional time and stops for A/B',()=>{
 })
 test('Study 05 full duration, source cues, matching aliases and mixed durations',()=>{
  const f=A.byId.type,s=S.start();
- a.equal(f.frames,216);a.equal(A.items.reduce((total,k)=>total+k.frames,0)/24,189);
+ a.equal(f.frames,216);a.equal(A.items.reduce((total,k)=>total+k.frames,0)/24,297);
  a.deepEqual(S.find('firstcontact').map(x=>x.id),['type','shutter']);a.equal(S.find('CAN YOU HEAR ME?')[0].id,'type');
  a.deepEqual(f.chapters.slice(0,4).map(x=>x[0]),[0,18,36,54]);a.equal(f.chapters.at(-1)[0],138);
  S.sequence(s,['link','type','bell']);S.tick(s,6.125);a.equal(s.pair[0].id,'type');a.equal(s.frame,3);
@@ -138,5 +151,60 @@ test('Study 04: camera continuity, time-independent redraw, route selection and 
  a.equal(frame(64,{route:1}),refs[0]);a.notEqual(frame(743,{route:1}),refs[5]);
  for(let [i,j] of [4,2,1,0].entries()){
   const v=S.preset('theater');v.layers[i]=false;a.notEqual(frame(f.chapters[j][2],v),refs[j])
+ }
+});
+
+test('Studies 17–20: exact selection, 108 s reel and persistent comparison takes',()=>{
+ const clips=S.find('新着'),s=S.start();
+ a.equal(clips.length,10);a.deepEqual([...new Set(clips.map(f=>f.study))],['17','17.5','18','19','20']);
+ a.equal(S.find('PERFORMANCE').length,3);a.equal(S.find('ASTER CORE').length,3);
+ a.equal(S.find('REVIEW').length,2);
+ const actors=require('../src/aster/score.js').cast;
+ for(const f of clips.filter(f=>f.takes))a.deepEqual(f.takes,actors[f.actor].takes.map(t=>t[1]));
+ a.equal(S.find('LENS ピント')[0].id,'lens');
+ const maps=A.byId.lens.files.filter(k=>k.startsWith('lens-'));
+ a.equal(maps.length,3);
+ a.ok(maps.reduce((n,key)=>n+fs.statSync('art/'+key+'.png').size,0)<5*1024*1024);
+ a.deepEqual(S.find('新着',4,['cast','link']).map(f=>f.id),['cast']);
+ S.sequence(s,clips.map(f=>f.id));
+ for(const f of clips){
+  a.equal(s.pair[0].id,f.id);a.equal(s.frame,0);
+  a.ok(f.chapters.length>=4&&f.chapters.every(([n,title,k],i)=>title&&n<=k&&k<(f.chapters[i+1]?.[0]??f.frames)));
+  S.tick(s,f.frames/24)
+ }
+ a.equal(s.reel,null);a.equal(s.playing,false);a.equal(s.frame,191);
+ a.equal(clips.reduce((t,f)=>t+f.frames,0)/24,108);
+ for(const f of clips){
+  const p=S.start();S.choose(p,f.id);S.seek(p,f.still);S.toggle(p);
+  a.equal(p.frame,f.still);
+  if(f.takes){a.equal(p.pair[0].take,1);a.equal(p.pair[1].take,0)}
+  else a.equal(p.pair[1].layers[f.omit],false);
+  p.saved[f.id]=p.pair[1];p.liked=['type',f.id];
+  const restored=S.start(JSON.parse(S.serialize(p)));
+  a.deepEqual(restored.saved[f.id],p.pair[1]);a.ok(restored.liked.includes(f.id));
+  a.deepEqual(S.unpack({format:'motion-archive/1',effect:p.pair[1]}),p.pair[1])
+ }
+ a.equal(S.preset('act-mio',{take:50}).take,1);
+});
+test('new clips redraw on seek; layer switches and acting takes change the image',async()=>{
+ const list=A.items.filter(f=>f.recent),art=await load(new Set(list.flatMap(f=>f.files)));
+ const canvas=createCanvas(352,198),paint=Painter(canvas,art,createCanvas);
+ for(const f of list){
+  const frame=(n,v)=>{paint(f,n,v);return sha(canvas.toBuffer('image/png'))};
+  const vals=S.preset(f.id),ref=frame(f.still,vals);
+  for(let j=0;j<4;j++){
+   const n=f.id==='lens'?[64,51,68,74][j]:f.still;
+   const q=S.copy(vals);q.layers[j]=false;
+   a.notEqual(frame(n,vals),frame(n,q),f.id+' layer '+j)
+  }
+  if(f.takes)a.notEqual(ref,frame(f.still,S.preset(f.id,{take:0})),f.id);
+  if(f.id==='lens'){
+   const keys=[0,1,60,139,140,143,155,188,226,281,327,389,422,423,425,524,630,634,639,706,759,763,810,863];
+   const refs=keys.map(n=>frame(n,vals));
+   a.ok(new Set(refs).size>=22);
+   for(const i of [20,16,14,11,9,8,4,2])a.equal(frame(keys[i],vals),refs[i],'cut at '+keys[i])
+  }
+  a.equal(frame(f.still,vals),ref,'same frame '+f.id);
+  await new Promise(ok=>setImmediate(ok))
  }
 });

@@ -50,7 +50,7 @@ const TheaterClip=(()=>{
  function makeMap(art,surface){
   const towers=new Float32Array(Uint8Array.from(atob('__BLOCKS__'),c=>c.charCodeAt(0)).buffer);
   let gl,plate,soft;
-  if(typeof document!=='undefined'&&hasGL!==false){
+  if(typeof document!=='undefined'&&clip.gpu(surface)){
    plate=surface(1280,720);
    try{gl=Hologram(plate,{...art,towers})}
    catch(e){console.warn('STRATEGIC THEATER / Canvas 2D',e)}
@@ -72,9 +72,17 @@ const TheaterClip=(()=>{
    return plate
   }
  }
+ function shared(art,surface){
+  // Match on the atlas itself. LENS uses its own smaller source maps.
+  const key=art.planet;
+  if(!renderers.has(key)){
+   let render;
+   renderers.set(key,(...args)=>(render??=makeMap(art,surface))(...args))
+  }
+  return renderers.get(key)
+ }
  function clip(c,art,surface){
-  if(!renderers.has(art))renderers.set(art,makeMap(art,surface));
-  const map=renderers.get(art),faces={};
+  const map=shared(art,surface),faces={};
   for(const key of Object.keys(art))if(key.startsWith('st-'))faces[key.slice(3)]=art[key];
   const hud=Overlay(c,faces,surface);
   return (frame,opt)=>{
@@ -94,8 +102,9 @@ const TheaterClip=(()=>{
   const w=480,h=270,scale=1600/w,plate=surface(w,h),p=plate.getContext('2d');
   const im=p.createImageData(w,h),out=im.data;
   function field(img){
-   const a=img.width,b=img.height,tmp=surface(a,b).getContext('2d');
+   const a=img.width,b=img.height,tmp=surface(a,b).getContext('2d',{willReadFrequently:true});
    tmp.drawImage(img,0,0);const pixels=tmp.getImageData(0,0,a,b).data;
+   tmp.canvas.width=tmp.canvas.height=1;
    return (u,v,ch)=>{
     const x=K(u*a-.5,0,a-1.001),y=K(v*b-.5,0,b-1.001);
     const i=x|0,j=y|0,k=(j*a+i)*4+ch,z=k+a*4;
@@ -156,5 +165,6 @@ const TheaterClip=(()=>{
  }
  clip.gpu=surface=>{if(hasGL===undefined){const g=surface(1,1).getContext('webgl2');hasGL=!!g;g?.getExtension('WEBGL_lose_context')?.loseContext()}return hasGL};
  clip.warm=warm;
+ clip.shared=shared;
  return clip
 })();

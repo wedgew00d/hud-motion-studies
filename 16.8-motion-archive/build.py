@@ -2,7 +2,7 @@
 import argparse,base64,json,html,shutil
 from pathlib import Path
 P=Path(__file__).resolve().parent
-order='motion whale sea frame library state score contact theater/score theater/shaders theater/engine theater/hud theater/map painter'.split()
+order='motion whale sea frame library state score contact aster/score aster/stage aster/cut aster/lens aster/core aster/collection theater/score theater/shaders theater/engine theater/hud theater/map painter'.split()
 def build(out,split=False,link=''):
  out.parent.mkdir(exist_ok=True,parents=True)
  def asset(p):
@@ -30,11 +30,17 @@ def build(out,split=False,link=''):
  if len(parts)!=2:raise ValueError('Missing plate sequence')
  files['video']['plates']=[asset(p) for p in parts] if split else 'data:video/mp4;base64,'+base64.b64encode(b''.join(p.read_bytes() for p in parts)).decode('ascii')
  template=read('stage.html')
- values={'FONTS':'\n'.join(css),'STYLE':read('style.css'),'MEDIA':json.dumps(files,separators=(',',':')),'ENGINE':'\n'.join(read('src/'+i+'.js') for i in order),'APP':read('src/peaks.js')+'\n'+read('src/icons.js')+'\n'+read('src/app.js'),'LINK':'<a target="_blank" rel="noopener" href="'+html.escape(link,quote=True)+'">ブラウザで開く</a>' if link and not split else ''}
+ values={'FONTS':'\n'.join(css),'STYLE':read('style.css'),'ENGINE':'\n'.join(read('src/'+i+'.js') for i in order),'APP':read('src/peaks.js')+'\n'+read('src/icons.js')+'\n'+read('src/app.js'),'LINK':'<a target="_blank" rel="noopener" href="'+html.escape(link,quote=True)+'">ブラウザで開く</a>' if link and not split else ''}
  for k,v in values.items():
   if k in ['ENGINE','APP']:assert '</script>' not in v
   template=template.replace('__'+k+'__',v)
- out.write_text(template,encoding='utf-8')
+ # Write the media separately. Combining 70 MB of base64 with the Japanese UI
+ # in each substitution would expand every intermediate copy to wide Unicode.
+ before,after=template.split('__MEDIA__')
+ with out.open('w',encoding='utf-8') as stream:
+  stream.write(before)
+  json.dump(files,stream,separators=(',',':'))
+  stream.write(after)
 if __name__=='__main__':
  parser=argparse.ArgumentParser()
  parser.add_argument('--site',type=Path)
@@ -42,4 +48,4 @@ if __name__=='__main__':
  parser.add_argument('--link',default='')
  args=parser.parse_args()
  if args.site:build(args.site/'index.html',True)
- if args.file or not args.site:build(args.file or Path('Motion-Archive-v012.html'),False,args.link)
+ if args.file or not args.site:build(args.file or Path('Motion-Archive-v020.html'),False,args.link)

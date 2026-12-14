@@ -126,9 +126,9 @@
 
 [![全球から港湾都市への降下と、タイポグラフィ・通信などの演出一覧](docs/motion-archive.jpg)](16.8-motion-archive/)
 
-**v0.1.2**　17作品から26本を収録。原作の FIRST CONTACT の四拍と STRATEGIC THEATER の降下を含め、再生位置をそろえてレイヤーと発光量を比較できます。単体HTML・静止画・調整値の書き出しに対応。
+**v0.2.0**　Study 20 までの22作品から36本を収録。新着は分岐と校正、3人の演じ分け、全8カットの LENS、ASTER CORE のタイトル・人物選択・回想。原作の FIRST CONTACT の四拍と STRATEGIC THEATER の降下を含め、再生位置をそろえてレイヤーと発光量を比較できます。単体HTML・静止画・調整値の書き出しに対応。
 
-[演出を探す](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/) ・ [操作方法](16.8-motion-archive/) ・ [単体版 HTML](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?offline=1) ・ [収録一覧](16.8-motion-archive/INDEX.md) ・ [制作メモ](16.8-motion-archive/NOTES.md)
+[新着10本を連続再生](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?set=20&play=1) ・ [演出を探す](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/) ・ [操作方法](16.8-motion-archive/) ・ [単体版 HTML](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?offline=1) ・ [収録一覧](16.8-motion-archive/INDEX.md) ・ [制作メモ](16.8-motion-archive/NOTES.md)
 
 ### 17　DIRECTOR ／ ASTER シナリオエディタ
 
@@ -225,7 +225,7 @@ python3 09-retrace/build.py --site 09-retrace
 python3 10-harmonics/build.py --site 10-harmonics
 python3 11-dialogue/build.py --site 11-dialogue
 python3 12-checkpoint/build.py --site 12-checkpoint
-python3 16.8-motion-archive/build.py --site 16.8-motion-archive --file 16.8-motion-archive/Motion-Archive-v012.html --link https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/
+python3 16.8-motion-archive/build.py --site 16.8-motion-archive --file 16.8-motion-archive/Motion-Archive-v020.html --link https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/
 node --test 16.8-motion-archive/test/studio.cjs
 python3 17-director/build.py --site 17-director --file 17-director/Director-v010.html
 node --test 17-director/test/*.cjs

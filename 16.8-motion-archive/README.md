@@ -1,8 +1,24 @@
-# Study 16.8　MOTION ARCHIVE　v0.1.2
+# Study 16.8　MOTION ARCHIVE　v0.2.0
 
 [ブラウザで開く](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/) ・ [オフライン版](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?offline=1) ・ [演出一覧](../docs/motion-archive.jpg) ・ [初版の紹介映像](Motion-Archive-v010.mp4)
 
-HUD Motion Studies の先行17作品から選んだ演出を、同じ時間軸で見比べるためのツールです。10カテゴリ、26本。STRATEGIC THEATER は36秒、FIRST CONTACT の TYPE は9秒、ほか24本は6秒のループです。すべて24fpsです。操作や会話を含む本来の流れは「元の作品を開く」から確認できます。
+HUD Motion Studies の Study 01〜20 から、アーカイブ自身を除く22作品、10カテゴリ、36演出を収録しました。すべて24fpsで、STRATEGIC THEATER と LENS は各36秒、FIRST CONTACT の TYPE は9秒、ほかは6秒または8秒です。
+
+## v0.2.0　Study 17〜20
+
+[新着10本を連続再生](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?set=20&play=1) ・ [新着だけ表示](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?set=20) ・ [澪の2テイクを比較](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?clip=act-mio&compare=take) ・ [ピント送りを比較](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?clip=lens&compare=focus)
+
+「新着 10本」で、Study 17、17.5、18、19、20 の演出を絞り込めます。隣の再生ボタンで新着を先頭から1周します。等速で1分48秒。端末の視差効果を減らす設定が有効な場合は、リンクを開いた後に再生ボタンを押してください。
+
+| Study | 収録した演出 | 見比べるところ |
+| --- | --- | --- |
+| 17 DIRECTOR | 分岐をたどる | 選択した枝が光り、合流先の試遊窓に繋がるまで |
+| 17.5 REVIEW | 台詞の差分と間、条件変更の波及 | 文面と間の変化、同じ履歴で条件を2から3に変えたときの分岐 |
+| 18 PERFORMANCE | 澪・礼華・セラの演じ分け | 「調整」から「2テイクを並べる」で、同じ返事の間、視線、表情を比較 |
+| 19 LENS | 灯台の返事 | 全8カット。礼華から澪へのピント送り、全球から港への降下、灯台へのつなぎ |
+| 20 ASTER CORE | 二つのタイトル、六人の選択、返事を含む回想 | 表紙の切り替え、視線を揃えた短冊、プレイヤーの返事から結末への遷移 |
+
+PERFORMANCE は原作の演技データを使い、澪の「応答／照れ」、礼華の「威厳／素顔」、セラの「自信／約束」を収録しています。BGM付きで、台詞は文字表示です。LENS は原作の撮影台本と音楽を使用し、WebGL 2 が使えない端末では地形を簡易描画します。17、17.5、20 の操作や履歴は見本です。実際の編集やセーブ、選択は「元の作品を開く」から試せます。
 
 ## v0.1.2　STRATEGIC THEATER ／ BLUE HOUR
 
@@ -35,7 +51,7 @@ WebGL 2 対応端末では原作のシェーダーと3層の地形データを�
 
 ## まず試す
 
-1. ライブラリの「タイル」から「26本を連続再生」を選ぶと、3分09秒でひと巡りします。作品名・演出名・技法で検索した結果、カテゴリ、☆だけでも連続再生できます。音声は初期状態ではオフです。
+1. ライブラリの「タイル」から「36本を連続再生」を選ぶと、4分57秒でひと巡りします。作品名・演出名・技法で検索した結果、カテゴリ、☆だけでも連続再生できます。音声は初期状態ではオフです。
 2. 「通信リンク確立」で「A/B 比較」を押します。最初の比較では同じ演出を複製し、Bの色と発光量、走査線だけを変更します。編集中の映像にはオレンジの枠が付きます。「A → B に複製」で設定を揃え、Bの「受信波形」だけを切ってみてください。比較を閉じるとAが残ります。Bを採用する場合は「入替」を先に押します。
 3. 比較中に「海峡の航路投影」を選ぶと、編集中の片側だけが入れ替わります。速度、停止位置、ループは共通。音は編集中の側だけが鳴ります。タイムラインをドラッグして止め、目のアイコンで表示を切り替えられます。
 4. 「実装メモ」に仕組み、移植のポイント、元作品の該当コード、現在のフレームが表示されます。編集した演出は「書き出し」から単体HTML、1600×900 PNG、プリセットJSONにできます。PNGはダイアログを開いた時点の1コマ、HTMLはその設定で先頭から再生する1演出です。
@@ -71,7 +87,7 @@ MotionClip.toggle()           // 再生・停止
 Python 3.9 以降の標準ライブラリで生成できます。単体版を開けばオフラインでも使えます。配信用の分割版はHTTPサーバーから開きます。外部の元作品やコードへのリンクはオンライン時に利用できます。
 
 ```sh
-python3 build.py --file Motion-Archive-v012.html
+python3 build.py --file Motion-Archive-v020.html
 python3 build.py --site dist
 python3 -m http.server 8000 --directory dist
 ```
@@ -89,8 +105,9 @@ DST=thumb node tools/render.cjs thumb
 node tools/sheet.cjs
 bash tools/movie.sh
 python3 tools/peaks.py
-node tools/clip.cjs Motion-Archive-v012.html type First-Contact-Type-v012.html
-node tools/clip.cjs Motion-Archive-v012.html theater Strategic-Theater-v012.html
+node tools/clip.cjs Motion-Archive-v020.html type First-Contact-Type-v020.html
+node tools/clip.cjs Motion-Archive-v020.html theater Strategic-Theater-v020.html
+node tools/clip.cjs Motion-Archive-v020.html lens Lens-v020.html
 ```
 
 [収録一覧と素材の出典](INDEX.md) ／ [実装・移植メモ](NOTES.md)

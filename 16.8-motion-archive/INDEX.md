@@ -28,6 +28,16 @@
 | 07 | 通信ノイズ | noise | 光・ポスト処理 | [INTEGRATION](https://github.com/wedgew00d/hud-motion-studies/blob/06f914b9ff1e72c3c752a8e55b6c429b298adfb8/07-integration/src/overlay.js) |
 | 06 | 接続音のレイヤー | beat | サウンド | [ORBITAL SYSTEM](https://github.com/wedgew00d/hud-motion-studies/blob/06f914b9ff1e72c3c752a8e55b6c429b298adfb8/06-orbital-system/src/signal.js) |
 | 07 | 帰還チャイム | bell | サウンド | [INTEGRATION](https://github.com/wedgew00d/hud-motion-studies/blob/06f914b9ff1e72c3c752a8e55b6c429b298adfb8/07-integration/src/score.js) |
+| 17 | 分岐をたどる | director | ADVシステム | [DIRECTOR](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/17-director/src/app.js) |
+| 17.5 | 台詞の差分と間 | review | ADVシステム | [REVIEW](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/17.5-review/src/desk.js) |
+| 17.5 | 条件変更の波及 | impact | ADVシステム | [REVIEW](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/17.5-review/src/review.js) |
+| 18 | 澪の演じ分け | act-mio | キャラクター・通信 | [PERFORMANCE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/18-performance/src/score.js) |
+| 18 | 礼華の演じ分け | act-reika | キャラクター・通信 | [PERFORMANCE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/18-performance/src/score.js) |
+| 18 | セラの演じ分け | act-sera | キャラクター・通信 | [PERFORMANCE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/18-performance/src/score.js) |
+| 19 | 灯台の返事・全8カット | lens | 光・ポスト処理 | [LENS](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/19-lens/src/lens.js) |
+| 20 | 二つのタイトル | titles | キネティックタイポ | [ASTER CORE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/20-core/src/lens.js) |
+| 20 | 六人の選択 | cast | 空間UI | [ASTER CORE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/20-core/src/app.js) |
+| 20 | 返事を含む回想 | memory | 画面遷移 | [ASTER CORE](https://github.com/wedgew00d/hud-motion-studies/blob/2ed8f0a925fb2fddb5df3b3b11c7e9e92235afba/20-core/src/core.js) |
 
 ## 収録素材
 
@@ -41,4 +51,7 @@ wedgew00d/hud-motion-studies の上記リビジョンから以下の素材・処
 - 12 CHECKPOINT の3人のポートレートを mioP、reikaP、seraP として使用。
 - 16 CONSTELLATION の space、orb とフォント。Inter、Barlow Condensed、DM Mono のライセンスは fonts 内の各 OFL.txt および生成HTMLのスタイル欄に収録。
 - 16.5 WORLDLINE の src/lens.js から海面投影。art 内の海図、イベントCG、背景、タイトル素材を使用。
+- 17 DIRECTOR、17.5 REVIEW のシナリオとUIを参考に、分岐線、台詞差分、条件変更を再構成。
+- 18 PERFORMANCE の演技スコア、人物の表情パーツと姿勢の描画を利用。19 LENS のカット表、人物、幅1024pxの地形3枚（lens-planet、lens-region、lens-local）、音楽を再配置。
+- 20 ASTER CORE の表紙、人物のクロップ、背景とスチルを利用。home と table の音楽は8秒に編集したものを短尺演出で共有。
 - 上記以外の thumb は本ツールの描画関数で生成。配布先で既存素材を再利用する際は元作品の利用条件を確認してください。
