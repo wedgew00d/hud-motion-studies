@@ -40,3 +40,11 @@ Thumbs.db
 07-integration/proof/
 07-integration/node_modules/
 07-integration/movie.pcm
+
+08-afterimage/Afterimage-v020.html
+08-afterimage/Afterimage-events-*.mp4
+08-afterimage/dist/
+08-afterimage/reel/
+08-afterimage/event-reel/
+08-afterimage/*.pcm
+08-afterimage/node_modules/

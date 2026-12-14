@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030815"><title>AFTERIMAGE — ASTER / CG Archive · Study 08</title>
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--accent:#7cefff;--ink:#030813;font:16px Inter,"Yu Gothic","Hiragino Sans",sans-serif;background:#01040b;color:#f2fbff}
+*{box-sizing:border-box}
+body,html{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#102338,#01040b 76%);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{background:transparent;border:0;padding:.5em .75em}
+button:hover,a,button:focus-visible{color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+#stage{position:relative;isolation:isolate;touch-action:none;overflow:hidden}
+canvas,#actions,#loading,#film{position:absolute;inset:0;display:block;width:100%;height:100%}
+#actions button{position:absolute;display:block;padding:0;touch-action:none}
+#actions .panning{cursor:grab}
+#actions .panning:active{cursor:grabbing}
+#loading{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--ink);text-align:center}
+#loading strong{font:italic 700 clamp(24px,4vw,54px) Inter,sans-serif;letter-spacing:.15em}
+#loadnote{font:14px 'DM Mono',monospace;letter-spacing:.15em;color:var(--accent);max-width:90%}
+#loading a{padding:1em;font-size:14px}
+#notice{position:absolute;bottom:15%;left:50%;transform:translate(-50%,0);padding:.62em 1.3em;background:#050f20e8;border-left:2px solid var(--accent);font-size:clamp(12px,1.2vw,17px);pointer-events:none;width:max-content;max-width:88%;letter-spacing:.04em}
+#film{display:flex;align-items:end}
+#dock{width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.5vw,20px);padding:20px 4% max(env(safe-area-inset-bottom),12px);background:linear-gradient(transparent,#020919f0 35%);font-size:clamp(12px,1.25vw,17px);transition:opacity .22s}
+#dock.dim{opacity:0;pointer-events:none}
+#dock button{min-height:40px;white-space:nowrap}
+#scrub{min-width:0;flex:1;accent-color:var(--accent)}
+#stamp{font:14px 'DM Mono',monospace;color:var(--accent);white-space:nowrap}
+select{background:#071427;border:1px solid #adcff844}
+dialog{color:#eef8ff;border:1px solid #7eceec77;border-top-color:var(--accent);background:linear-gradient(140deg,#0a2035fa,#030b19fb 65%);width:min(500px,94vw);padding:20px 26px;max-height:91dvh;box-shadow:0 16px 90px #000b}
+dialog::backdrop{background:#000711ab;backdrop-filter:blur(5px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:16px}
+small{font:13px 'DM Mono',monospace;letter-spacing:.16em;color:var(--accent)}
+h1{font-size:24px;letter-spacing:.13em;margin:5px 0}
+#close{font-size:25px}
+.row{font-size:15px;border-top:1px solid #b9dbff24;min-height:44px;cursor:pointer}
+.row span{font:13px 'DM Mono',monospace;color:#afc3dc;margin-left:auto;margin-right:18px}
+.row input{appearance:none;width:38px;height:19px;background:#293950;position:relative;margin:0}
+.row input:checked{background:var(--accent)}
+.row input:before{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;background:var(--ink);transition:transform .18s}
+.row input:checked:before{transform:translateX(19px)}
+dialog p{font-size:13px;color:#bbcede;line-height:1.9}
+footer{gap:10px}
+footer button{font-size:14px;border:1px solid #9ed6f64d;flex:1;padding:.8em .3em}
+#done{background:var(--accent);color:#061324}
+@media(max-width:650px){#dock{flex-wrap:wrap;font-size:14px;padding:24px 8px 10px;gap:4px}#scrub{flex-basis:97%;order:-1}#dock button,#dock select{padding:.5em}#stamp{font-size:12px}dialog{padding:16px}.row{font-size:14px}.row span{font-size:12px}}
+@media(max-height:610px) and (orientation:landscape){
+ #dock{padding:4px 2% 3px;font-size:11px;flex-wrap:nowrap;gap:4px}
+ #dock button,#dock select{min-height:29px;padding:4px}
+ #stamp{font-size:11px}#scrub{order:0;flex-basis:0}
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="AFTERIMAGE　イベントCGギャラリー">
+<canvas id="screen" aria-label="イベントCG"></canvas><div id="actions"></div>
+<div id="film" hidden>
+<div id="dock">
+<button id="pause" aria-label="一時停止">Ⅱ</button><output id="stamp">00.00 / 36</output>
+<input id="scrub" aria-label="上映位置" type="range" min="0" max="36" step=".001" value="0">
+<select id="rate" aria-label="再生速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option></select>
+<button id="mute">音をオン</button><button id="stop">一覧へ戻る</button>
+</div></div>
+<div id="notice" role="status" hidden></div>
+<div id="loading"><strong>AFTERIMAGE</strong><span id="loadnote">ASTER　 /　 08</span>
+<button id="retry" hidden>再読み込み</button><!--ALTERNATIVE--><noscript>ダウンロードしてブラウザで開いてください。</noscript></div>
+</main>
+<dialog id="settings" aria-labelledby="caption">
+<header><div><small>ASTER　/　08　　v0.2.0</small><h1 id="caption">演出設定</h1></div><button id="close" aria-label="設定を閉じる">×</button></header>
+<div id="switches"></div>
+<p>I　フォーカスと一覧の切替　 /　 M　音<br>一覧は矢印で選択、Enterで拡大。横スワイプ、ホイール、PageUp / Down でページ移動<br>1〜3　ヒロイン選択　 /　 V　表情差分<br>P　自動上映　 /　 Space　再生・停止<br>上映中は ← → でコマ送り、Shift 併用で1秒移動<br>鑑賞中は H で表示切替、＋ − で拡大縮小、0 で等倍</p>
+<footer><button id="resetFx">初期設定に戻す</button><button id="done">閉じる</button></footer>
+</dialog>
+<script>/*JS*/</script>
+</body></html>
