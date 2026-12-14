@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。14作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。15作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -96,6 +96,14 @@
 
 [ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/14-chronicle/) ・ [作品と操作方法](14-chronicle/) ・ [単体版 HTML](14-chronicle/Chronicle-v010.html) ・ [映像](14-chronicle/Chronicle-v010.mp4) ・ [制作メモ](14-chronicle/NOTES.md) ・ [統合計画](14-chronicle/ROADMAP.md)
 
+### 15　ASTER ／ FIRST DAWN
+
+[![朝日を背にした三人と『午前五時の忘れ物』のタイトル画面](docs/aster.jpg)](15-aster/)
+
+**v0.1.0**　本編で見たCGと、最後まで読んだ返事がギャラリー・回想・航跡に残る短編ADV。別の台本と配役でも同じ操作系を試せます。
+
+[午前五時の忘れ物](https://wedgew00d.github.io/hud-motion-studies/15-aster/) ・ [夜明けの周波数](https://wedgew00d.github.io/hud-motion-studies/15-aster/radio.html) ・ [操作方法](15-aster/) ・ [単体版 HTML](15-aster/Aster-v010.html) ・ [映像](15-aster/Aster-v010.mp4) ・ [制作メモ](15-aster/NOTES.md) ・ [統合計画](15-aster/ROADMAP.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -111,6 +119,7 @@
 - **DIALOGUE**　M で音をオンにして A でオート。最初の選択で相手を決め、次の選択で返事を決めます。L で会話履歴、S で既読スキップ。
 - **01〜08 の共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜08 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 - **CHECKPOINT**　体験用 S–05 で澪の二択へ。D で保存、R で読込。F5 と F9 でクイックセーブ・ロード。
+- **ASTER**　結末から回想を再生し、同じ相手に別の返事をしてみてください。G で一覧と個別表示を切り替えられます。
 
 ## ほかのゲームで使う
 

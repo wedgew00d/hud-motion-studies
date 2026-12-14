@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASTER / 午前五時の忘れ物 · Study 15 · v0.1.0</title>
+<meta name="theme-color" content="#031023">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="novel" aria-label="ASTER　午前五時の忘れ物">
+<div id="stage">
+<canvas id="screen" aria-label="ASTER　午前五時の忘れ物　航跡と物語"></canvas><div id="actions"></div>
+<div id="loading"><strong>ASTER</strong><span id="loadnote">FIRST DAWN　 /　 15</span>
+<button id="retry" hidden>再読み込み</button><noscript>ダウンロードしてブラウザで開いてください。</noscript></div>
+</div>
+<div id="speak" role="status" aria-live="polite"></div>
+</main>
+<div id="collection" hidden>
+ <nav id="crossbar" aria-label="画面の移動">
+  <button type="button" id="leave">戻る</button>
+  <span id="unit">✧　ASTER　　/　　<b id="chapter"></b></span>
+  <span class="spacer"></span>
+  <button type="button" id="home">タイトルに戻る</button>
+  <button type="button" id="apply">保存して戻る</button>
+ </nav>
+ <div id="views"></div>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
