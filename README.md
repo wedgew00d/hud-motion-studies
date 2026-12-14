@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。16作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。17作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -112,6 +112,14 @@
 
 [星を返す夜](https://wedgew00d.github.io/hud-motion-studies/16-constellation/) ・ [操作方法](16-constellation/) ・ [単体版 HTML](16-constellation/Constellation-v010.html) ・ [映像](16-constellation/Constellation-v010.mp4) ・ [制作メモ](16-constellation/NOTES.md) ・ [統合計画](16-constellation/ROADMAP.md)
 
+### 16.5　WORLDLINE ／ ASTER 最後の灯台
+
+[![夜明けの海峡を結ぶ八つの章と七番岬の灯台](docs/worldline.jpg)](16.5-worldline/)
+
+**v0.1.1**　無人の島から七秒遅れで届いた返事。六人と過ごす34分間を、時系列と人物別の海図からたどります。全8章、22場面、4つの結末。
+
+[最後の灯台](https://wedgew00d.github.io/hud-motion-studies/16.5-worldline/) ・ [操作方法](16.5-worldline/) ・ [単体版 HTML](16.5-worldline/Worldline-v011.html) ・ [映像](16.5-worldline/Worldline-v010.mp4) ・ [制作メモ](16.5-worldline/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -129,6 +137,7 @@
 - **CHECKPOINT**　体験用 S–05 で澪の二択へ。D で保存、R で読込。F5 と F9 でクイックセーブ・ロード。
 - **ASTER**　結末から回想を再生し、同じ相手に別の返事をしてみてください。G で一覧と個別表示を切り替えられます。
 - **CONSTELLATION**　第2章で手動保存し、二通りの返事で第3章に進むと、分岐図の「返事を切替」で両方の航跡を再生できます。
+- **WORLDLINE**　「航路ツアー」で全景を巡り、本編の選択後に「航跡再生」で通った場面をたどれます。「記録・設定」で左右・上下のドラッグ方向を個別に反転できます。
 
 ## ほかのゲームで使う
 
