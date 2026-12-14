@@ -1,8 +1,8 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。6作品とも、映像を止めて描画の違いを比較できます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。7作品とも、映像を止めて描画の違いを比較できます。
 
-リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
+リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
 | 01　PELAGIC ／ ECHO 07 | 02　MERIDIAN ／ FRAME SYNC |
 | --- | --- |
@@ -32,6 +32,14 @@
 
 [作品と操作方法](06-orbital-system/) ・ [映像](06-orbital-system/Orbital-System-v010.mp4) ・ [制作メモ](06-orbital-system/NOTES.md)
 
+### 07　INTEGRATION ／ ASTER 薄明の航路「二つの灯」
+
+[![通信相手の選択から、朝のラウンジでの再会まで](docs/integration.jpg)](07-integration/)
+
+**v0.1.1**　夜明けまで七分。3人から一人を選び、呼びかけに答え、残った一機の中継先を決める。最初の返事と最後の判断が、12通りの航海記録になる。
+
+[作品と操作方法](07-integration/) ・ [軽量版 HTML](07-integration/lite.html) ・ [映像](07-integration/Aster-Integration-v010.mp4) ・ [制作メモ](07-integration/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -40,7 +48,8 @@
 - **STRATEGIC THEATER**　2 キーで海峡に寄り、W で磁気嵐を比較。3 キーで港を見下ろし、ドラッグで旋回します。24 秒で選択待ちになります。A と B の両方を「分岐に戻る」で試せます。
 - **FIRST CONTACT**　M → P で音付きの連続再生。Q で4案を同時表示し、クリックで再生位置を保ったまま単独表示に切り替えます。
 - **ORBITAL SYSTEM**　M → P で3人を訪ねる自動上映。7.66 秒から格納庫が広がります。D で俯瞰図を重ね、Z でパネルの奥行き、R で床の反射を比較できます。
-- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04・05・06 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
+- **INTEGRATION**　M → P で63.5秒の自動上映。60.5秒付近で止めて、1〜3 で相手、Q で最初の返事を切り替えると、帰還後の台詞を比較できます。
+- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜07 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 
 ## ほかのゲームで使う
 
@@ -50,7 +59,7 @@
 
 ## ビルドと検証
 
-PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。収録済み HTML の再生にビルド作業やサーバーは不要です。
+PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。INTEGRATION は Canvas 2D と WebGL 2 を併用し、3D が使えない環境では簡易地図に切り替わります。ローカルでは 01〜06 の index.html と 07 の lite.html をビルドなしで開けます。07 の通常版は HTTP(S) で配信してください。
 
 ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。
 
@@ -61,7 +70,8 @@ python3 03-private-line/build.py
 python3 04-strategic-theater/build.py --linked
 python3 05-first-contact/build.py --linked
 python3 06-orbital-system/build.py --linked
-node --test 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
+python3 07-integration/build.py --site 07-integration
+node --test 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
 PRIVATE LINE を単体で持ち出す場合は、次のコマンドですべての画像を埋め込んだ HTML を生成します。
@@ -84,3 +94,5 @@ STRATEGIC THEATER の単体版は `python3 04-strategic-theater/build.py` で生
 FIRST CONTACT の単体版は `python3 05-first-contact/build.py` で生成します。公開用の MP4 は同じ 1,020 枚の原画から書き出し、音声を維持しました。[音と映像の再生成](05-first-contact/NOTES.md)に手順を記載しています。
 
 ORBITAL SYSTEM の単体版は `python3 06-orbital-system/build.py` で生成します。配信用 MP4 は映像を再圧縮し、1920×1080、24 fps、元の音声を維持しました。[操作と書き出し手順](06-orbital-system/README.md)に詳細をまとめています。
+
+INTEGRATION は [通常版](07-integration/index.html) と [軽量版](07-integration/lite.html) を収録しています。通常版はタイトル表示後に地形を読み込みます。MP4 は v0.1.0 の原画から配信用に再圧縮し、1920×1080、24 fps、元の音声を維持しました。v0.1.1 の変更は[起動と読み込みの改善](07-integration/README.md)です。

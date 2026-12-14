@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASTER　薄明の航路　／　07 INTEGRATION　v0.1.1</title>
+<link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header class="mobile" id="mbar"><strong>ASTER</strong><button data-go="sound" id="msound">音 OFF</button><button data-go="demo">自動上映</button><button data-go="settings">設定</button></header>
+<div id="screen"><canvas id="stage" width="1600" height="900" aria-label="薄明の航路　通信相手、返事、中継先の選択"></canvas>
+<div id="controls"></div>
+<div id="loader"><strong>ASTER</strong><span id="status" role="status">07　/　INTEGRATION</span>
+<button type="button" id="retry" hidden>再読み込み</button>
+<noscript>プレイには JavaScript が必要です。</noscript>
+<a href="./lite.html">軽量版で開く</a></div></div>
+<div id="transport" hidden><div id="branch"><button id="partner" title="相手を切り替え　1・2・3">セラ</button><button id="answer" title="返事を切り替え　Q">返事 A</button><button id="route" title="中継先を切り替え　A・B">西埠頭</button></div><button id="pause">停止</button><output id="elapsed">00.00</output><input type="range" id="seek" min="0" max="63.5" value="0" step="0.001" aria-label="上映位置"><output class="total">63.50</output><button id="speed">1×</button><button data-go="demo">終了</button></div>
+<section class="mobile" id="info" aria-live="polite"><span id="code"></span><h1 id="who"></h1><p id="desc"></p><div id="actions"></div><div id="resume"></div></section>
+<aside id="pop" hidden><header>LAYERS　/　07<button id="close" aria-label="閉じる">×</button></header>
+<div id="shortcuts"><button data-go="title">タイトル</button><button data-go="resetcam">視点を戻す</button><button data-go="hold">一時停止</button></div><div id="toggles"></div>
+<p>左右キーかスワイプで回転。中央をタップするか Enter で通信。返事は A・B、戻るときは Esc。地図はドラッグで旋回、ホイールで拡大。0 で視点を戻します。</p>
+<p>P で自動上映。Space で一時停止。停止中は左右キーでコマ送り、Shift を併用して1秒移動できます。上映中は 1・2・3 で相手、Q で返事、A・B で中継先を変更。プレイ記録に影響しません。</p>
+<div id="tools"><button id="restore">設定を戻す</button><button class="action" data-go="demo" id="show">自動上映</button></div>
+</aside>
+<div id="inspection" hidden></div><div id="notice" role="status" hidden></div>
+</main><script src="./game.js"></script>
+</body></html>

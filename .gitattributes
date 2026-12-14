@@ -14,3 +14,9 @@
 04-strategic-theater/runtime/*.js linguist-generated=true
 05-first-contact/index.html linguist-generated=true
 06-orbital-system/index.html linguist-generated=true
+*.webp binary
+*.woff binary
+07-integration/index.html linguist-generated=true
+07-integration/lite.html linguist-generated=true
+07-integration/game.js linguist-generated=true
+07-integration/style.css linguist-generated=true
