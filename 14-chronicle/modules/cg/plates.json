@@ -1,0 +1,195 @@
+[
+ {
+  "id": "cut004",
+  "name": "軌道上の展望室",
+  "source": 6,
+  "bg": "deck",
+  "actors": []
+ },
+ {
+  "id": "cut005",
+  "name": "三人の朝食",
+  "source": 7,
+  "bg": "coffee",
+  "actors": []
+ },
+ {
+  "id": "cut006",
+  "name": "二人の当直",
+  "source": 6,
+  "bg": "deck",
+  "actors": [
+   "reika",
+   "mio"
+  ]
+ },
+ {
+  "id": "cut007",
+  "name": "風を待つ",
+  "source": 5,
+  "bg": "sun",
+  "actors": []
+ },
+ {
+  "id": "cut008",
+  "name": "陽の昇る場所",
+  "source": 6,
+  "bg": "lounge",
+  "actors": []
+ },
+ {
+  "id": "cut009",
+  "name": "言葉の続き",
+  "source": 6,
+  "bg": "lounge",
+  "actors": [
+   "reika"
+  ]
+ },
+ {
+  "id": "cut010",
+  "name": "朝一番の通信",
+  "source": 6,
+  "bg": "hangar",
+  "actors": [
+   "sera",
+   "mio"
+  ]
+ },
+ {
+  "id": "cut011",
+  "name": "第十二格納庫",
+  "source": 6,
+  "bg": "hangar",
+  "actors": []
+ },
+ {
+  "id": "cut012",
+  "name": "遠い灯台",
+  "source": 6,
+  "bg": "bay",
+  "actors": [
+   "mio"
+  ]
+ },
+ {
+  "id": "cut013",
+  "name": "両手に花",
+  "source": 8,
+  "bg": "hall",
+  "actors": [
+   "sera",
+   "reika"
+  ]
+ },
+ {
+  "id": "cut014",
+  "name": "灯台の明かり",
+  "source": 6,
+  "bg": "bay",
+  "actors": []
+ },
+ {
+  "id": "cut015",
+  "name": "夕陽のなかで",
+  "source": 6,
+  "bg": "hangar",
+  "actors": [
+   "sera"
+  ]
+ },
+ {
+  "id": "cut016",
+  "name": "青の向こう側",
+  "source": 6,
+  "bg": "deck",
+  "actors": [
+   "mio"
+  ]
+ },
+ {
+  "id": "cut017",
+  "name": "重なる軌道",
+  "source": 8,
+  "bg": "hall",
+  "actors": []
+ },
+ {
+  "id": "cut018",
+  "name": "約束の場所",
+  "source": 6,
+  "bg": "lounge",
+  "actors": [
+   "mio",
+   "reika",
+   "sera"
+  ]
+ },
+ {
+  "id": "cut019",
+  "name": "白い肩章",
+  "source": 6,
+  "bg": "deck",
+  "actors": [
+   "reika"
+  ]
+ },
+ {
+  "id": "cut020",
+  "name": "日没まで",
+  "source": 6,
+  "bg": "bay",
+  "actors": [
+   "sera"
+  ]
+ },
+ {
+  "id": "cut021",
+  "name": "休憩時間",
+  "source": 6,
+  "bg": "lounge",
+  "actors": [
+   "sera",
+   "mio"
+  ]
+ },
+ {
+  "id": "cut022",
+  "name": "出迎え",
+  "source": 8,
+  "bg": "hall",
+  "actors": [
+   "mio"
+  ]
+ },
+ {
+  "id": "cut023",
+  "name": "帰還報告",
+  "source": 6,
+  "bg": "hangar",
+  "actors": [
+   "reika",
+   "sera"
+  ]
+ },
+ {
+  "id": "cut024",
+  "name": "眠らない街",
+  "source": 6,
+  "bg": "bay",
+  "actors": [
+   "reika"
+  ]
+ },
+ {
+  "id": "cut025",
+  "name": "明日もここで",
+  "source": 6,
+  "bg": "deck",
+  "actors": [
+   "sera",
+   "mio",
+   "reika"
+  ]
+ }
+]

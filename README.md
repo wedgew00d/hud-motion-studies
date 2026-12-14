@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。13作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。14作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -87,6 +87,14 @@
 **v0.1.0**　タイトルから本編、セーブ・ロード、CG、回想、設定をつないだ短編ADV。設定で未読スキップを許可すると、S キーで次の選択まで進めます。Esc でポーズし、タイトルに戻ってから「つづきから」で同じ二択へ。
 
 [ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/13-nexus/) ・ [作品と操作方法](13-nexus/) ・ [単体版 HTML](13-nexus/Nexus-v010.html) ・ [映像](13-nexus/Nexus-v010.mp4) ・ [制作メモ](13-nexus/NOTES.md) ・ [統合計画](13-nexus/ROADMAP.md)
+
+### 14　CHRONICLE ／ ASTER 航跡記録
+
+[![午前4時52分から5時までの分岐と礼華のカット](docs/chronicle.jpg)](14-chronicle/)
+
+**v0.1.0**　選んだ返事を光でたどるルートマップ。T キーで本編から地図へ、P キーで航跡を再生。読み直しの前には現在地を自動保存します。
+
+[ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/14-chronicle/) ・ [作品と操作方法](14-chronicle/) ・ [単体版 HTML](14-chronicle/Chronicle-v010.html) ・ [映像](14-chronicle/Chronicle-v010.mp4) ・ [制作メモ](14-chronicle/NOTES.md) ・ [統合計画](14-chronicle/ROADMAP.md)
 
 ## 試してみる
 
