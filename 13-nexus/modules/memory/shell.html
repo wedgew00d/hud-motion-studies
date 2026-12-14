@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030815"><title>RETRACE — ASTER / Memory Theater · Study 09 · v0.3.0</title>
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--accent:#7cefff;--ink:#030813;font:16px Inter,"Yu Gothic","Hiragino Sans",sans-serif;background:#01040b;color:#f2fbff}
+*{box-sizing:border-box}
+body,html{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#102338,#01040b 76%);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{background:transparent;border:0;padding:.5em .75em}
+button:hover,a,button:focus-visible{color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+#stage{position:relative;isolation:isolate;touch-action:none;overflow:hidden}
+canvas,#actions,#loading,#film{position:absolute;inset:0;display:block;width:100%;height:100%}
+#actions button{position:absolute;display:block;padding:0;touch-action:none}
+#actions .panning{cursor:grab}
+#actions .panning:active{cursor:grabbing}
+#loading{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--ink);text-align:center}
+#loading strong{font:italic 700 clamp(24px,4vw,54px) Inter,sans-serif;letter-spacing:.15em}
+#loadnote{font:14px 'DM Mono',monospace;letter-spacing:.15em;color:var(--accent);max-width:90%}
+#loading a{padding:1em;font-size:14px}
+#notice{position:absolute;bottom:15%;left:50%;transform:translate(-50%,0);padding:.62em 1.3em;background:#050f20e8;border-left:2px solid var(--accent);font-size:clamp(12px,1.2vw,17px);pointer-events:none;width:max-content;max-width:88%;letter-spacing:.04em}
+dialog{color:#eef8ff;border:1px solid #7eceec77;border-top-color:var(--accent);background:linear-gradient(140deg,#0a2035fa,#030b19fb 65%);width:min(500px,94vw);padding:20px 26px;max-height:91dvh;box-shadow:0 16px 90px #000b}
+dialog::backdrop{background:#000711ab;backdrop-filter:blur(5px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:16px}
+small{font:13px 'DM Mono',monospace;letter-spacing:.16em;color:var(--accent)}
+h1{font-size:24px;letter-spacing:.13em;margin:5px 0}
+#close{font-size:25px}
+.row{font-size:15px;border-top:1px solid #b9dbff24;min-height:44px;cursor:pointer}
+.row span{font:13px 'DM Mono',monospace;color:#afc3dc;margin-left:auto;margin-right:18px}
+.row input{appearance:none;width:38px;height:19px;background:#293950;position:relative;margin:0}
+.row input:checked{background:var(--accent)}
+.row input:before{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;background:var(--ink);transition:transform .18s}
+.row input:checked:before{transform:translateX(19px)}
+dialog p{font-size:13px;color:#bbcede;line-height:1.9}
+footer{gap:10px}
+footer button{font-size:14px;border:1px solid #9ed6f64d;flex:1;padding:.8em .3em}
+#done{background:var(--accent);color:#061324}
+@media(max-width:650px){dialog{padding:16px}.row{font-size:14px}.row span{font-size:12px}}
+#actions input{position:absolute;opacity:0;cursor:ew-resize;margin:0;touch-action:none}
+#actions input:focus-visible{opacity:.85;accent-color:var(--accent)}
+#speak{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="RETRACE　回想モード">
+<canvas id="screen" aria-label="回想シアター"></canvas><div id="actions"></div>
+<div id="notice" role="status" hidden></div>
+<div id="loading"><strong>RETRACE</strong><span id="loadnote">ASTER　 /　 09</span>
+<button id="retry" hidden>再読み込み</button><!--ALTERNATIVE--><noscript>ダウンロードしてブラウザで開いてください。</noscript></div>
+</main>
+<div id="speak" aria-live="polite"></div>
+<dialog id="settings" aria-labelledby="label">
+<header><div><small>RETRACE　 /　 PREFERENCES</small><h1 id="label">回想設定</h1></div><button id="close" aria-label="閉じる">×</button></header>
+<div id="options"></div>
+<p>I　個別と一覧の切替　 /　 1〜3　人物を選ぶ<br>個別　Q・E で回想を切替　 /　 A・B で返答から再生<br>一覧　矢印で選択　 /　 Enter で個別　 /　 Space で再生<br>
+再生中 　Space で再生・停止　 /　 ← → で台詞送り<br>
+A・B で返答　 /　 R で選択肢へ　 /　 H で表示切替<br>
+M で音声切替　 /　 F で全画面　 /　 Esc で戻る<br>
+回想の記録はこの端末に保存。本編のセーブには影響しません。</p>
+<footer><button id="resetFx">初期設定に戻す</button><button id="done">閉じる</button></footer>
+</dialog>
+<script>/*JS*/</script>
+</body></html>

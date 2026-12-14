@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。12作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。13作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -79,6 +79,14 @@
 **v0.1.0**　澪に返事をする直前の場面をセーブし、別の結末を読んでから戻れます。手動30枠、オートとクイック各6件。読み直しても既読、到達済みの結末、設定を維持します。
 
 [ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/12-checkpoint/) ・ [作品と操作方法](12-checkpoint/) ・ [単体版 HTML](12-checkpoint/Checkpoint-v010.html) ・ [映像](12-checkpoint/Checkpoint-v010.mp4) ・ [制作メモ](12-checkpoint/NOTES.md) ・ [統合計画](12-checkpoint/ROADMAP.md)
+
+### 13　NEXUS ／ ASTER 午前五時の忘れ物
+
+[![集合絵と3人の個別カットを選べるタイトル](docs/nexus.jpg)](13-nexus/)
+
+**v0.1.0**　タイトルから本編、セーブ・ロード、CG、回想、設定をつないだ短編ADV。設定で未読スキップを許可すると、S キーで次の選択まで進めます。Esc でポーズし、タイトルに戻ってから「つづきから」で同じ二択へ。
+
+[ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/13-nexus/) ・ [作品と操作方法](13-nexus/) ・ [単体版 HTML](13-nexus/Nexus-v010.html) ・ [映像](13-nexus/Nexus-v010.mp4) ・ [制作メモ](13-nexus/NOTES.md) ・ [統合計画](13-nexus/ROADMAP.md)
 
 ## 試してみる
 
