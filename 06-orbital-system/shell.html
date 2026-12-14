@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ORBITAL SYSTEM　／　HUD Motion Studies 06</title>
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--tint:#78edff;--dim:#a1b5c9;--mono:"DM Mono",monospace;--cond:"Barlow",sans-serif;--line:#293e58}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#02060d;color:#f2f7ff;font:14px/1.5 system-ui,"Yu Gothic",sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+button,input{color:inherit;cursor:pointer;font:inherit;min-height:40px;background:none;border:none;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.52;cursor:default}
+button:hover,button[aria-pressed=true]{color:var(--tint)}
+button:focus-visible,input:focus-visible{outline:2px solid #ffcb76;outline-offset:-1px}
+main{width:min(100%,calc(100dvh * 16 / 9));position:relative}
+#screen{position:relative;aspect-ratio:16/9;touch-action:none;user-select:none;cursor:grab;overflow:hidden}
+#stage{display:block;width:100%;height:100%}
+#screen:active{cursor:grabbing}
+#loader{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:radial-gradient(ellipse at 50% 60%,#0d243d,#020713 73%)}
+#loader strong{font:700 clamp(26px,5.8vw,92px) var(--cond);letter-spacing:.03em;margin:0}
+#status{font:13px var(--mono);letter-spacing:.17em;color:var(--tint)}
+#loader:after{content:'';width:62%;height:1.5px;background:var(--tint);animation:load 1s infinite ease-in-out alternate}
+@keyframes load{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+#controls{position:absolute;inset:0;pointer-events:none}
+#controls button{position:absolute;pointer-events:none;min-height:0;font-size:0;color:transparent}
+#controls button:focus-visible{background:#8eefff24;outline:2px solid var(--tint)}
+#pop{position:absolute;right:2%;top:3.8%;max-height:92%;width:min(96%,395px);overflow:auto;padding:15px 24px 19px;background:linear-gradient(144deg,#0b2036fa,#030a15fc);border:1px solid #5484a0;box-shadow:0 14px 110px #000c;z-index:5}
+#pop header,#toggles button,#tools{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#pop header{font:700 25px var(--cond);letter-spacing:.065em;color:var(--tint);padding-bottom:9px}
+#close{min-width:39px;font:24px var(--mono);color:#ddd}
+#toggles button{width:100%;border-top:1px solid var(--line);min-height:39px}
+#toggles button:after{content:'OFF';font:13px var(--mono);color:var(--dim)}
+#toggles button[aria-pressed=true]:after{content:'ON';color:var(--tint)}
+kbd{font:13px var(--mono);color:#94afc1;margin-right:15px}
+#pop p{font-size:12.5px;line-height:1.76;color:#bbd2e7;margin:11px 0}
+#tools button{flex:1;border:1px solid #35506c;font-size:13px}
+.action{color:#04101a!important;background:var(--tint);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:650}
+#notice{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-size:13px;color:#fff;border:1px solid #375975;background:#041124f5;white-space:nowrap;padding:8px 13px;z-index:4;pointer-events:none}
+@media(orientation:landscape){main.onair{width:min(100%,calc((100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9))}}
+#transport{display:flex;gap:17px;position:relative;bottom:0;inset-inline:0;align-items:center;justify-content:center;background:#030818eb;border-top:1px solid #476784;padding:0 2.3%;z-index:3;min-height:48px}
+#transport button{font-size:14px;min-width:45px}
+#transport output{font:13px var(--mono);color:#abcadc}
+#seek{flex:1;min-width:45px;accent-color:var(--tint)}
+#speed{font:13px var(--mono)!important}
+.mobile{display:none}
+@media(orientation:portrait){
+ body{background:radial-gradient(ellipse at 55% 26%,#102139,#030813 76%)}main{width:100%;min-height:min(96dvh,910px);display:flex;flex-direction:column;justify-content:center}
+ .mobile{display:block}
+ #mbar{display:flex;justify-content:space-between;align-items:center;padding:6px 4% 12px;gap:6px}
+ #mbar strong{font:700 21px var(--cond);letter-spacing:.025em;flex:1}
+ #mbar button{font-size:12px;min-width:44px;padding:0 5px;color:#bce9ff}
+ #info{position:relative;padding:20px 5% 22px;min-height:290px;border-top:1px solid var(--line);background:linear-gradient(145deg,#0b192c,#040a16 83%)}
+ #code{color:var(--tint);font:13px var(--mono);letter-spacing:.12em}
+ #info h1{font-size:24px;letter-spacing:.05em;margin:6px 0}
+ #desc{white-space:pre-line;line-height:1.86;font-size:clamp(14px,3.7vw,18px);margin:7px 0 20px;color:#d6e2f1}
+ #actions{display:flex;gap:10px;flex-wrap:wrap}
+ #actions button{height:48px;border:1px solid #365370;flex:1}
+ #actions .action{flex:3;border:none}
+ #actions .reply{flex:0 0 100%;text-align:left;color:var(--tint);padding:6px 14px;height:auto;min-height:51px}
+ #actions .return{color:var(--dim);border:none}
+ #transport{position:relative;padding:5px 3%;gap:8px}
+ #transport output{font-size:12px}#transport button{font-size:12px;min-width:31px}#transport .total{display:none}
+ #pop{top:4%;width:94%;right:3%;max-height:88%}
+ #notice{font-size:12px;top:10%}
+}
+</style></head>
+<body><main>
+<header class="mobile" id="mbar"><strong>ORBITAL SYSTEM</strong><button data-go="sound" id="msound">音 OFF</button><button data-go="demo">自動上映</button><button data-go="settings">設定</button></header>
+<div id="screen"><canvas id="stage" width="1600" height="900" aria-label="待ち合わせ相手の選択と通信"></canvas>
+<div id="controls"></div>
+<div id="loader"><strong>ORBITAL SYSTEM</strong><span id="status">06　/　RENDEZVOUS</span></div></div>
+<div id="transport" hidden><button id="pause">停止</button><output id="elapsed">00.00</output><input type="range" id="seek" min="0" max="46.5" value="0" step="0.001" aria-label="上映位置"><output class="total">46.50</output><button id="speed">1×</button><button data-go="demo">終了</button></div>
+<section class="mobile" id="info" aria-live="polite"><span id="code"></span><h1 id="who"></h1><p id="desc"></p><div id="actions"></div></section>
+<aside id="pop" hidden><header>LAYERS　/　06<button id="close" aria-label="閉じる">×</button></header>
+<div id="toggles"></div>
+<p>左右キーかスワイプで回転。中央をタップするか Enter で通信。返事は A・B、戻るときは Esc。D でカメラと3人の位置を表示します。</p>
+<p>P で自動上映。Space で一時停止。停止中は左右キーでコマ送り、Shift を併用して1秒移動できます。自動上映では選択の記録は変わりません。</p>
+<div id="tools"><button id="restore">設定を戻す</button><button class="action" data-go="demo" id="show">自動上映</button></div>
+</aside>
+<div id="notice" role="status" hidden></div>
+</main><script>/*JS*/</script>
+</body></html>

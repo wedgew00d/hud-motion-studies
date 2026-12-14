@@ -1,8 +1,8 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。5作品とも、映像を止めて描画の違いを比較できます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。6作品とも、映像を止めて描画の違いを比較できます。
 
-リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT は隣の `art/` と `audio/` を使います。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
+リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
 | 01　PELAGIC ／ ECHO 07 | 02　MERIDIAN ／ FRAME SYNC |
 | --- | --- |
@@ -24,6 +24,14 @@
 
 [作品と操作方法](05-first-contact/) ・ [映像](05-first-contact/First-Contact-v010.mp4) ・ [制作メモ](05-first-contact/NOTES.md)
 
+### 06　ORBITAL SYSTEM ／ RENDEZVOUS
+
+[![展望室に並ぶ礼華、澪、セラのガラスパネル](docs/orbital-system.jpg)](06-orbital-system/)
+
+**v0.1.0**　艦内時刻 04:53。回転する通信パネルから一人を選び、約束の場所へ。次に誘われるとき、彼女は前の返事を覚えている。
+
+[作品と操作方法](06-orbital-system/) ・ [映像](06-orbital-system/Orbital-System-v010.mp4) ・ [制作メモ](06-orbital-system/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -31,7 +39,8 @@
 - **PRIVATE LINE**　澪に発信し、「今朝の引き継ぎを聞かせて」から「ここからは、二人で話そう」へ。P で[立ち絵](docs/private-line-cast.jpg)の比較、選択画面の R で42秒の自動上映を開始します。
 - **STRATEGIC THEATER**　2 キーで海峡に寄り、W で磁気嵐を比較。3 キーで港を見下ろし、ドラッグで旋回します。24 秒で選択待ちになります。A と B の両方を「分岐に戻る」で試せます。
 - **FIRST CONTACT**　M → P で音付きの連続再生。Q で4案を同時表示し、クリックで再生位置を保ったまま単独表示に切り替えます。
-- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、R で先頭に戻り、左右キーで1コマ移動します。01・02・04・05 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
+- **ORBITAL SYSTEM**　M → P で3人を訪ねる自動上映。7.66 秒から格納庫が広がります。D で俯瞰図を重ね、Z でパネルの奥行き、R で床の反射を比較できます。
+- **共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04・05・06 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 
 ## ほかのゲームで使う
 
@@ -41,7 +50,7 @@
 
 ## ビルドと検証
 
-PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE と FIRST CONTACT は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。収録済み HTML の再生にビルド作業やサーバーは不要です。
+PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。収録済み HTML の再生にビルド作業やサーバーは不要です。
 
 ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。
 
@@ -51,7 +60,8 @@ python3 02-meridian/build.py
 python3 03-private-line/build.py
 python3 04-strategic-theater/build.py --linked
 python3 05-first-contact/build.py --linked
-node --test 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
+python3 06-orbital-system/build.py --linked
+node --test 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
 PRIVATE LINE を単体で持ち出す場合は、次のコマンドですべての画像を埋め込んだ HTML を生成します。
@@ -72,3 +82,5 @@ PELAGIC と MERIDIAN の MP4 は、映像のみを再圧縮した24 fps のプ�
 STRATEGIC THEATER の単体版は `python3 04-strategic-theater/build.py` で生成します。MP4 は A ルートの映像を配信用に再圧縮し、音声は維持しています。[両分岐の収録と地形生成](04-strategic-theater/NOTES.md) と [ビルド・テストの手順](04-strategic-theater/README.md) も参照してください。
 
 FIRST CONTACT の単体版は `python3 05-first-contact/build.py` で生成します。公開用の MP4 は同じ 1,020 枚の原画から書き出し、音声を維持しました。[音と映像の再生成](05-first-contact/NOTES.md)に手順を記載しています。
+
+ORBITAL SYSTEM の単体版は `python3 06-orbital-system/build.py` で生成します。配信用 MP4 は映像を再圧縮し、1920×1080、24 fps、元の音声を維持しました。[操作と書き出し手順](06-orbital-system/README.md)に詳細をまとめています。
