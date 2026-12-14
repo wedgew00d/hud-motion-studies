@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。17作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。18作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -120,6 +120,14 @@
 
 [最後の灯台](https://wedgew00d.github.io/hud-motion-studies/16.5-worldline/) ・ [操作方法](16.5-worldline/) ・ [単体版 HTML](16.5-worldline/Worldline-v011.html) ・ [映像](16.5-worldline/Worldline-v010.mp4) ・ [制作メモ](16.5-worldline/NOTES.md)
 
+### 16.8　MOTION ARCHIVE
+
+[![全球から港湾都市への降下と、タイポグラフィ・通信などの演出一覧](docs/motion-archive.jpg)](16.8-motion-archive/)
+
+**v0.1.2**　17作品から26本を収録。原作の FIRST CONTACT の四拍と STRATEGIC THEATER の降下を含め、再生位置をそろえてレイヤーと発光量を比較できます。単体HTML・静止画・調整値の書き出しに対応。
+
+[演出を探す](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/) ・ [操作方法](16.8-motion-archive/) ・ [単体版 HTML](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?offline=1) ・ [収録一覧](16.8-motion-archive/INDEX.md) ・ [制作メモ](16.8-motion-archive/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -138,6 +146,7 @@
 - **ASTER**　結末から回想を再生し、同じ相手に別の返事をしてみてください。G で一覧と個別表示を切り替えられます。
 - **CONSTELLATION**　第2章で手動保存し、二通りの返事で第3章に進むと、分岐図の「返事を切替」で両方の航跡を再生できます。
 - **WORLDLINE**　「航路ツアー」で全景を巡り、本編の選択後に「航跡再生」で通った場面をたどれます。「記録・設定」で左右・上下のドラッグ方向を個別に反転できます。
+- **MOTION ARCHIVE**　[赤い警戒域の比較](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?clip=theater&compare=storm) から磁気嵐の強さを変えてみてください。[TYPE](https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/?clip=type) は単語ごとに止められます。
 
 ## ほかのゲームで使う
 
@@ -164,6 +173,8 @@ python3 09-retrace/build.py --site 09-retrace
 python3 10-harmonics/build.py --site 10-harmonics
 python3 11-dialogue/build.py --site 11-dialogue
 python3 12-checkpoint/build.py --site 12-checkpoint
+python3 16.8-motion-archive/build.py --site 16.8-motion-archive --file 16.8-motion-archive/Motion-Archive-v012.html --link https://wedgew00d.github.io/hud-motion-studies/16.8-motion-archive/
+node --test 16.8-motion-archive/test/studio.cjs
 node --test 12-checkpoint/test/*.test.cjs 11-dialogue/test/*.test.cjs 10-harmonics/test/*.test.cjs 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 

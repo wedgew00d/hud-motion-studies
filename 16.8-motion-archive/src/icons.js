@@ -1,0 +1,25 @@
+const glyphs={
+ star:'m12 3 2.87 5.8 6.4.94-4.64 4.53 1.1 6.38L12 17.64l-5.73 3.01 1.1-6.38-4.64-4.53 6.4-.94Z',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0m-2 5.5 5 5',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zm0 11h7v7h-7zM3 14h7v7H3z',
+ mute:'M3 9h4l5-5v16l-5-5H3zm13 1 5 5m0-5-5 5',
+ sound:'M2 9h4l5-5v16l-5-5H2zm13-1q4 4 0 8m3-11q7 7 0 14',
+ keys:'M2 5h20v14H2zm4 4h.5m3 0h.5m3 0h.5m3 0h.5M6 12h.5m3 0h.5m3 0h.5m3 0h.5M8 15h8',
+ upload:'M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6',
+ down:'m7 10 5 5 5-5',filter:'M3 6h18M6 12h12m-9 6h6',
+ play:'M6 3v18l14-9Z',pause:'M5 4h4v16H5zm10 0h4v16h-4Z',
+ restart:'M5 4v16M19 5 9 12l10 7Z',prev:'M6 5v14m12-14L8 12l10 7Z',next:'M18 5v14M6 5l10 7-10 7Z',
+ loop:'M20 7H7a4 4 0 0 0-4 4v1m18 0v1a4 4 0 0 1-4 4H4M17 4l3 3-3 3M7 14l-3 3 3 3',
+ expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',shrink:'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6',
+ split:'M3 4h18v16H3zm9 0v16M6 8h3m-3 4h3m-3 4h3',
+ sliders:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0m8 10a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
+ code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16', reset:'M3.5 10a8.5 8.5 0 1 1 .5 6M3 4v6h6',
+ timeline:'M3 4h18M3 9h10m-6 5h13M5 19h10M17 2v6',save:'M4 3h13l4 4v14H3V3zm4 0v6h8V3M7 21v-8h10v8',
+ eye:'M2 12q10-14 20 0-10 14-20 0m13 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+ closed:'M2 10q10 12 20 0m-15 5-2 3m7-2v4m5-5 2 3',check:'m5 12 5 5L20 7',
+ external:'M13 4h7v7m0-7-10 10m-1-9H4v15h15v-6',x:'M5 5l14 14M5 19 19 5',
+ right:'M3 12h18m-7-7 7 7-7 7',swap:'M3 8h17l-5-5m6 13H4l5 5',
+ image:'M3 4h18v16H3zm0 13 6-6 4 4 3-3 5 5M15 8h1',file:'M5 3h9l5 5v13H5zM14 3v6h5M8 13h7M8 17h5',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'
+};
+function icon(n){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','pause'].includes(n)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[n]+'"/></svg>'}
