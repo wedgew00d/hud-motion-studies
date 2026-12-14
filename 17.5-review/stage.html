@@ -1,0 +1,56 @@
+<!doctype html><html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1018">
+<title>REVIEW　／　ASTER シナリオレビュー</title>
+<style>__STYLE__</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7"><path d="M20 3L39 14v14L20 39 3 29V13Z"/><path d="m20 3 9 15-9 21M3 29l8-16 28 1M3 13l17 16 19-1"/></g><path fill="currentColor" d="m18 15 9 6-9 6Z"/></svg><strong>REVIEW</strong><small>17.5</small></div>
+ <div class="project"><span data-ico="book"></span><select aria-label="作品" id="book"><option value="stars">星を返す夜</option><option value="worldline">最後の灯台</option></select></div>
+ <button id="example"></button><div id="state" role="status"></div><div class="actions">
+ <button id="undo" data-ico="undo" title="元に戻す (Ctrl+Z)"></button><button id="redo" data-ico="redo" title="やり直す (Ctrl+Shift+Z)"></button>
+ <button id="files" data-ico="folder" title="台本を開く・新規作成"></button><button id="export" data-ico="export" title="書き出し"><span>書き出し</span></button>
+ <button id="brief" data-ico="msg" title="AI修正依頼書"><span>依頼書</span></button><button id="play" class="prime" data-ico="play" title="テストプレイ"><span>テストプレイ</span></button>
+ </div>
+</header>
+<main>
+ <aside class="outline">
+  <div class="caption"><strong><i data-ico="list"></i>シーン</strong><output id="count"></output><button data-ico="plus" id="insert" title="この後に場面を追加"></button></div>
+  <div id="members"></div>
+  <div class="search"><i data-ico="search"></i><input type="search" id="search" placeholder="場面・台詞を検索" aria-label="場面・台詞を検索"></div>
+  <div class="selectors"><select id="filter" aria-label="シーンを絞り込む"></select></div><div id="scenes"></div>
+ </aside>
+ <section class="center">
+  <div class="monitor">
+   <div class="caption"><strong><i data-ico="monitor"></i>プレビュー</strong><small id="clipid"></small>
+   <div id="ab"><button id="beforeLook">原稿</button><button id="afterLook">現在稿</button></div><button id="mute" data-ico="mute" title="音声"></button><button id="wide" data-ico="expand" title="プレビューを拡大"></button></div>
+   <div id="screen"></div>
+   <div class="transport">
+    <button data-ico="reset" id="restart" title="演出を最初から"></button>
+    <button data-ico="back" id="prev" title="前の台詞"></button>
+    <button data-ico="play" id="linePlay" title="台詞の演出を再生・停止"></button>
+    <button data-ico="next" id="next" title="次の台詞"></button>
+    <output id="stamp"></output><input type="range" id="time" min="0" max="95" value="95" aria-label="演出の再生位置"><small>24 FPS</small>
+   </div>
+  </div>
+  <section id="board">
+    <div id="deskTabs"><button data-view="line">台詞比較</button><button data-view="diff">変更一覧 <em></em></button><button data-view="impact">影響範囲 <em></em></button><button data-view="log">メモ <em></em></button></div>
+    <div id="ledger"></div>
+  </section>
+  <section class="flowpane"><div class="caption"><strong><i data-ico="flow"></i>分岐フロー</strong><small id="level"></small>
+   <button id="minus" data-ico="minus" title="縮小"></button><button id="fit" title="選択場面へ戻す">100%</button><button id="plus" data-ico="plus" title="拡大"></button>
+   <button id="compare" class="soft" data-ico="compare">履歴比較</button></div>
+   <div id="flow" tabindex="0" aria-label="分岐図"></div>
+  </section>
+ </section>
+ <aside class="inspector">
+  <div class="tabs" id="tabs"><button data-tab="review" data-ico="msg">レビュー</button><button data-tab="script" data-ico="text">台本</button><button data-tab="links" data-ico="flow">分岐</button><button data-tab="look" data-ico="sliders">演出</button></div>
+  <div id="fields"></div>
+ </aside>
+</main>
+<footer><button id="check"></button><span id="stats"></span><span class="push"></span><button id="reportStatus"></button><button id="help" data-ico="keys">操作ガイド</button><small>ASTER　/　v0.1.0</small></footer>
+<nav id="mobile"><button data-page="scenes" data-ico="list">シーン</button><button data-page="viewer" data-ico="monitor">プレビュー</button><button data-page="edit" data-ico="msg">レビュー</button><button data-page="check" data-ico="check">検証</button></nav>
+<dialog id="panel"><div class="dhead"><h2></h2><button id="close" data-ico="x" title="閉じる"></button></div><div id="body"></div></dialog>
+<section id="stage" hidden></section><input type="file" id="file" hidden accept=".json,application/json"><div id="toast" hidden role="status"></div>
+<script id="seed">const seed=__SEED__;</script><script id="assets">const media=__MEDIA__;</script>
+<script id="code">__CODE__</script>
+</body></html>

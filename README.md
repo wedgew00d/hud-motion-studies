@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。19作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。20作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -136,7 +136,17 @@
 
 [編集する](https://wedgew00d.github.io/hud-motion-studies/17-director/) ・ [操作方法](17-director/) ・ [単体版 HTML](17-director/Director-v010.html)
 
+### 17.5　REVIEW ／ ASTER シナリオレビュー
+
+[![星を返す夜のヒロインたち](17.5-review/art/aster.webp)](17.5-review/)
+
+**v0.1.0**　試遊中の台詞と選択順を記録。原稿を直したときに読めなくなった返事を調べ、修正依頼書と現在稿を持ち出せます。
+
+[レビューする](https://wedgew00d.github.io/hud-motion-studies/17.5-review/) ・ [操作方法](17.5-review/) ・ [単体版 HTML](17.5-review/Review-v010.html) ・ [依頼書の見本](17.5-review/Review-v010-example.md)
+
 ## 試してみる
+
+- **REVIEW**　[澪の分岐が変わる見本](https://wedgew00d.github.io/hud-motion-studies/17.5-review/?demo=1&impact=1) で「静けさ」を開き、親密度の条件を3から2に戻すと、読めなかった「打ち明け話」が復活します。
 
 - **DIRECTOR**　[澪の二つの返事](https://wedgew00d.github.io/hud-motion-studies/17-director/?book=stars&compare=1) を比較。澪の「預かりもの」で選択肢の順序を変え、同じ履歴が復元されるかを試せます。
 
@@ -187,6 +197,8 @@ python3 16.8-motion-archive/build.py --site 16.8-motion-archive --file 16.8-moti
 node --test 16.8-motion-archive/test/studio.cjs
 python3 17-director/build.py --site 17-director --file 17-director/Director-v010.html
 node --test 17-director/test/*.cjs
+python3 17.5-review/build.py --site 17.5-review --file 17.5-review/Review-v010.html
+node --test 17.5-review/test/*.cjs
 node --test 12-checkpoint/test/*.test.cjs 11-dialogue/test/*.test.cjs 10-harmonics/test/*.test.cjs 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
