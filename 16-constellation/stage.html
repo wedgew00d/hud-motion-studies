@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030819">
+<title>CONSTELLATION ─ 星を返す夜｜ASTER Study 16</title>
+<meta name="description" content="地上に星を返す八分間。六人と交わす約束を、星図からたどる短編ADV。">
+<style>
+__FONTS__
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#010412;color:#effbff}
+body{display:grid;place-items:center;overflow:hidden;font-family:system-ui,sans-serif}
+#stage{position:relative;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+
+canvas,#actions{position:absolute;inset:0;width:100%;height:100%}
+button{position:absolute;appearance:none;border:none;padding:0;background:transparent;cursor:inherit;color:transparent;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffda7c;outline-offset:-3px}
+#speak{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden}
+#loading{position:fixed;inset:0;background:radial-gradient(ellipse,#112750,#010412 75%);text-align:center;align-content:center;z-index:9}
+#loading h1{font:700 clamp(1.15rem,5vw,2.8rem) sans-serif;letter-spacing:.23em}
+#loading a{color:#bcf4ff}#status{color:#ffdfaa;letter-spacing:.13em}
+#meter{height:2px;margin:1.6rem 0;box-shadow:0 0 14px #59efff;background:#adf8ff;width:0;transition:width .3s}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="星を返す夜"><canvas id="sky" aria-hidden="true"></canvas><div id="actions"></div><div id="speak" role="status"></div></main>
+<section id="loading"><h1>CONSTELLATION</h1><p id="status">星を返す夜</p><div style="margin:auto;width:min(80vw,420px)"><div id="meter"></div></div>__LINK__</section>
+__SCRIPT__
+</body>
+</html>

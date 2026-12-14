@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。15作品を収録。映像演出の比較、回想モード、コンフィグ、6通りの結末を持つ短編ADVを試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。16作品を収録。映像演出の比較、回想モード、コンフィグ、六人の物語を星図でたどる短編ADVを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -104,6 +104,14 @@
 
 [午前五時の忘れ物](https://wedgew00d.github.io/hud-motion-studies/15-aster/) ・ [夜明けの周波数](https://wedgew00d.github.io/hud-motion-studies/15-aster/radio.html) ・ [操作方法](15-aster/) ・ [単体版 HTML](15-aster/Aster-v010.html) ・ [映像](15-aster/Aster-v010.mp4) ・ [制作メモ](15-aster/NOTES.md) ・ [統合計画](15-aster/ROADMAP.md)
 
+### 16　CONSTELLATION ／ ASTER 星を返す夜
+
+[![惑星を取り囲む六人の航路と水瀬澪のポートレート](docs/constellation.jpg)](16-constellation/)
+
+**v0.1.0**　艦の灯りが消える八分間。6人、10章、126場面、24の結末を、全体・章・分岐の星図からたどります。合流した後も、自分の選んだ返事を切り替えて再生できます。
+
+[星を返す夜](https://wedgew00d.github.io/hud-motion-studies/16-constellation/) ・ [操作方法](16-constellation/) ・ [単体版 HTML](16-constellation/Constellation-v010.html) ・ [映像](16-constellation/Constellation-v010.mp4) ・ [制作メモ](16-constellation/NOTES.md) ・ [統合計画](16-constellation/ROADMAP.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -120,6 +128,7 @@
 - **01〜08 の共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜08 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 - **CHECKPOINT**　体験用 S–05 で澪の二択へ。D で保存、R で読込。F5 と F9 でクイックセーブ・ロード。
 - **ASTER**　結末から回想を再生し、同じ相手に別の返事をしてみてください。G で一覧と個別表示を切り替えられます。
+- **CONSTELLATION**　第2章で手動保存し、二通りの返事で第3章に進むと、分岐図の「返事を切替」で両方の航跡を再生できます。
 
 ## ほかのゲームで使う
 
