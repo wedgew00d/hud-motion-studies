@@ -1,6 +1,6 @@
 # HUD Motion Studies
 
-ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。9作品を収録。映像演出の比較から、操作できる回想モードまで試せます。
+ブラウザゲーム向けの HUD とブリーフィング演出を試すシリーズ。10作品を収録。映像演出の比較、回想モード、会話を見ながら調整できるコンフィグを試せます。
 
 リポジトリをダウンロードして展開し、直下の [index.html](index.html) をブラウザで開くと作品を選べます。PELAGIC は単体の HTML で動きます。MERIDIAN は隣の `runtime/`、PRIVATE LINE は隣の `assets/` を一緒に使います。STRATEGIC THEATER は隣の `runtime/`、`cast/`、`audio/`、`stills/` を使います。FIRST CONTACT と ORBITAL SYSTEM はそれぞれ隣の `art/` と `audio/` を使います。INTEGRATION をローカルで遊ぶときは、作品一覧の「軽量版で遊ぶ」から単体 HTML を開けます。初期状態はミュートです。音声をオンにしてから先頭に戻すと、音と動きの対応を確認できます。
 
@@ -56,6 +56,14 @@
 
 [作品と操作方法](09-retrace/) ・ [単体版 HTML](09-retrace/Retrace-v030.html) ・ [映像](09-retrace/Retrace-v030.mp4) ・ [制作メモ](09-retrace/NOTES.md)
 
+### 10　HARMONICS ／ ASTER SYSTEM CONFIG
+
+[![水瀬澪との会話とテキスト設定](docs/harmonics.jpg)](10-harmonics/)
+
+**v0.1.0**　礼華、澪、セラとの会話で、文字・音・映像・モーションの4タブ、全20項目を調整。比較中は自動送りを止め、同じ台詞で保存値と調整値を見比べられます。
+
+[ブラウザ版](https://wedgew00d.github.io/hud-motion-studies/10-harmonics/) ・ [作品と操作方法](10-harmonics/) ・ [単体版 HTML](10-harmonics/Harmonics-v010.html) ・ [映像](10-harmonics/Harmonics-v010.mp4) ・ [制作メモ](10-harmonics/NOTES.md)
+
 ## 試してみる
 
 - **PELAGIC**　5.8 秒で止め、速度を 0.25 倍にして再生。海底の目印がどこへ移るかを追い、L で注釈の有無を比べます。
@@ -67,6 +75,7 @@
 - **INTEGRATION**　M → P で63.5秒の自動上映。60.5秒付近で止めて、1〜3 で相手、Q で最初の返事を切り替えると、帰還後の台詞を比較できます。
 - **AFTERIMAGE**　I で一覧に切り替え、ホイールか横スワイプでページを送ります。サムネイルを選ぶと、その絵が中央に戻ります。P で3つのイベントを36秒で上映します。
 - **RETRACE**　I で一覧を開き、ページ番号や Page Up・Page Down で移動。Enter で個別、Space で直接再生。再生中に R で返答を選び直せます。
+- **HARMONICS**　文字サイズとウィンドウ濃度を調整して V で保存値と比較。1〜3 で人物を切り替え、H で会話を広く表示できます。S で Study 10 に設定を保存します。
 - **01〜08 の共通操作**　M で音声、C で演出設定、H で HUD、G で発光を切り替えます。上映中は Space で再生・停止、左右キーで1コマ移動します。01～05 は R で先頭に戻ります。01・02・04〜08 は毎秒24コマ、03 は毎秒30コマです。01・02 は I で HUD 単体も表示できます。
 
 ## ほかのゲームで使う
@@ -77,9 +86,9 @@
 
 ## ビルドと検証
 
-PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。INTEGRATION は Canvas 2D と WebGL 2 を併用し、3D が使えない環境では簡易地図に切り替わります。ローカルでは 01〜06 の index.html と 07 の lite.html をビルドなしで開けます。07 の通常版は HTTP(S) で配信してください。08 は index.html、09 は Retrace-v030.html を直接開けます。
+PELAGIC、MERIDIAN、STRATEGIC THEATER は WebGL 2、PRIVATE LINE、FIRST CONTACT、ORBITAL SYSTEM は Canvas 2D を使います。MERIDIAN は DecompressionStream も使用します。INTEGRATION は Canvas 2D と WebGL 2 を併用し、3D が使えない環境では簡易地図に切り替わります。ローカルでは 01〜06 の index.html と 07 の lite.html をビルドなしで開けます。07 の通常版は HTTP(S) で配信してください。08 は index.html、09 は Retrace-v030.html、10 は Harmonics-v010.html を直接開けます。
 
-ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。
+ソースを編集した場合は、ルートで以下を実行します。Python 3、MERIDIAN のモデル変換には NumPy、自動テストには Node.js を使用します。Study 10 の描画テストには [@napi-rs/canvas の導入手順](10-harmonics/README.md)も参照してください。
 
 ```sh
 python3 01-pelagic/build.py
@@ -91,7 +100,8 @@ python3 06-orbital-system/build.py --linked
 python3 07-integration/build.py --site 07-integration
 python3 08-afterimage/build.py --site 08-afterimage
 python3 09-retrace/build.py --site 09-retrace
-node --test 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
+python3 10-harmonics/build.py --site 10-harmonics
+node --test 10-harmonics/test/*.test.cjs 09-retrace/test/*.test.cjs 08-afterimage/test/*.test.cjs 07-integration/test/*.test.cjs 06-orbital-system/test/logic.test.cjs 05-first-contact/test/logic.test.cjs 04-strategic-theater/test/logic.test.cjs 01-pelagic/test/motion.test.cjs 02-meridian/test/sequence.cjs 03-private-line/tests/line.test.cjs
 ```
 
 PRIVATE LINE を単体で持ち出す場合は、次のコマンドですべての画像を埋め込んだ HTML を生成します。
